@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>入居のしおり 物件一覧｜V4｜ユニヴ・ライフ株式会社</title>
+<link rel="icon" href="/favicon.png?v=3">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f0f5f8;color:#243f66;font:16px/1.6 "Noto Sans JP","Yu Gothic",Meiryo,sans-serif}
+main,header,footer{max-width:740px;margin:auto;padding:0 16px}
+header,form,h2,a.row,form div{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding-block:12px}
+img{width: min(46vw,175px);height:40px;object-fit:contain}
+a,button{color:#285c7c}
+header a,button{font-size:14px;padding:11px 6px;min-height:44px}
+h1{font-size:23px;margin:10px 0 2px}
+p{margin:0 0 16px;color:#52677b;font-size:14px}
+form,section{background:white;border:1px solid #dce6ec;border-radius:16px;overflow:hidden;margin-bottom:16px}
+form{display:block;padding:16px}
+label{display:block;font-weight:700;font-size:14px;margin-bottom:7px}
+input,button{font:inherit;border-radius:10px;border:1px solid #abbdcb;padding:10px;background:white}
+input{width:100%;min-width:0}
+button{flex:none;cursor:pointer;font-size:14px}
+:focus-visible{outline:3px solid #3476a0;outline-offset:-3px}
+h2{font-size:16px;margin:0;background:#e4eef5;padding:10px 16px}
+h2 span,small{font-size:13px;font-weight:400;color:#506479}
+a.row{text-decoration:none;color:inherit;padding:15px 16px;border-top:1px solid #e1e9f1;overflow-wrap:anywhere}
+a.row:hover,button:hover{background:#f5f8fb}
+.row:after{content:"";width:8px;height:8px;flex:none;border:solid #477a9a;border-width:2px 2px 0 0;transform:rotate(45deg);margin-right:4px}
+small{display:block;margin-top:3px}
+footer{text-align:center;padding-block:16px 32px;font-size:12px;color:#52677b}
+</style>
+</head>
+<body>
+<header><img src="./univlife-logo.png" alt="ユニヴ・ライフ株式会社"><a href="/">トップへ</a></header>
+<main>
+<h1>入居のしおりを探す <small style="display:inline">V4</small></h1>
+<p>お住まいの物件を選ぶと、物件共通のしおりが開きます。</p>
+<form role="search">
+<label for="q">物件名・住所・物件番号で検索</label>
+<div><input id="q" type="search" placeholder="例：吹田市、11300" autocomplete="off"><button type="reset">クリア</button></div>
+</form>
+<p role="status" id="status">公開中の物件を読み込んでいます…</p>
+<div id="results"></div>
+<noscript>一覧を表示するにはJavaScriptを有効にしてください。</noscript>
+</main>
+<footer>© ユニヴ・ライフ株式会社　<a href="/">トップへ</a></footer>
+<script type="module">
+const CITY_MAP = {
+      suita: "吹田市",
+      takatsuki: "高槻市",
+      ibaraki: "茨木市",
+      amagasaki: "尼崎市",
+      ashiya: "芦屋市",
+      chuouku: "大阪市中央区",
+      fukushimaku: "大阪市福島区",
+      higashisumiyoshiku: "大阪市東住吉区",
+      higashiyodogawaku: "大阪市東淀川区",
+      hiranoku: "大阪市平野区",
+      ikedashi: "池田市",
+      kitaku: "大阪市北区",
+      minoo: "箕面市",
+      nisinomiya: "西宮市",
+      sakaiku: "堺市堺区",
+      settsu: "摂津市",
+      suminoeku: "大阪市住之江区",
+      toyonaka: "豊中市",
+      yodogawaku: "大阪市淀川区",
+      sumiyoshiku: "大阪市住吉区",
+      jotoku: "大阪市城東区",
+      other: "その他"
+    };
+const q = document.querySelector('#q');
+const status = document.querySelector('#status');
+const results = document.querySelector('#results');
+const form = document.querySelector('form');
+const clean = value => String(value ?? '').trim();
+const normalize = value => clean(value).normalize('NFKC').toLowerCase();
+const order = Object.keys(CITY_MAP);
+const properties = [];
+
+function add(parent, tag, text) {
+  const el = document.createElement(tag);
+  el.textContent = text;
+  parent.append(el);
+  return el;
+}
+
+function render() {
+  const term = normalize(q.value);
+  const matches = properties.filter(p => p.search.includes(term));
+  const fragment = document.createDocumentFragment();
+  for (const key of order) {
+    const items = matches.filter(p => p.key === key);
+    if (!items.length) continue;
+    const group = add(fragment, 'section', '');
+    const title = add(group, 'h2', CITY_MAP[key]);
+    add(title, 'span', items.length + '件');
+    for (const p of items) {
+      const link = add(group, 'a', '');
+      link.className = 'row';
+      link.href = '/v4/?propertyNo=' + encodeURIComponent(p.no);
+      const info = add(link, 'div', '');
+      add(info, 'strong', p.name);
+      add(info, 'small', ['物件No. ' + p.no, p.address].filter(Boolean).join('　'));
+    }
+  }
+  results.replaceChildren(fragment);
+  status.textContent = !properties.length ? '現在、公開中の物件はありません。'
+    : !matches.length ? '該当する物件がありません。物件名の一部や市区町村名でお試しください。'
+    : term ? properties.length + '件中 ' + matches.length + '件を表示' : '公開中の物件　' + properties.length + '件';
+}
+
+form.addEventListener('submit', event => event.preventDefault());
+form.addEventListener('reset', event => {
+  event.preventDefault();
+  q.value = '';
+  q.focus();
+  q.dispatchEvent(new Event('input'));
+});
+
+async function load() {
+  const [{db}, {collection, getDocs, query, where}] = await Promise.all([
+    import('/assets/firebase-init.js'),
+    import('https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js')
+  ]);
+  const snapshot = await getDocs(query(collection(db, 'properties_shiori'), where('shiori_enabled', '==', true)));
+  snapshot.forEach(doc => {
+    const data = doc.data();
+    if (data.shiori_enabled !== true) return;
+    const no = doc.id;
+    const name = clean(data.canonicalName) || clean(data.propertyName) || no;
+    const address = clean(data.address) || clean(data['住所']);
+    const city = normalize(data.variant_key);
+    const key = order.includes(city) ? city : 'other';
+    properties.push({no, name, address, key, search: normalize([name, address, no, CITY_MAP[key], city].join(' '))});
+  });
+  properties.sort((a,b) => a.name.localeCompare(b.name,'ja'));
+  render();
+  q.addEventListener('input', render);
+}
+load().catch(() => {
+  status.textContent = '物件一覧を読み込めませんでした。通信環境をご確認ください。 ';
+  add(status, 'button', '再読み込み').onclick = () => location.reload();
+});
+</script>
+</body>
+</html>

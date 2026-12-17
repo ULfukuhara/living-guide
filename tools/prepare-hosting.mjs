@@ -49,6 +49,7 @@ const publicFiles = [
   "v4/home.css",
   "v4/home.js",
   "v4/index.html",
+  "v4/list.html",
   "v4/kurasapo-inspection-v1.png",
   "v4/legacy-home.css",
   "v4/link-icons.js",

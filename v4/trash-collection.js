@@ -218,7 +218,7 @@ export const TRASH_REGIONS = [
         "days": "第2月曜日"
       }
     ],
-    "calendarUrl": "https://www.city.suita.osaka.jp/_res/projects/default_project/_page_/001/015/233/180.pdf",
+    "calendarUrl": "https://www.city.suita.osaka.jp/_res/projects/default_project/_page_/001/015/233/080909018aoba.pdf",
     "sourceUrl": "https://www.city.suita.osaka.jp/kurashi/1018418/1020112/1015233.html",
     "checkedOn": "2026-10-11",
     "exceptions": "",

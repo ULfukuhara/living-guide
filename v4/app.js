@@ -1,6 +1,6 @@
 import { prepareGasCustomerSection } from './gas-emergency.js?v=20261015-customer-regions-1';
 import { prepareCancellationSection } from './cancellation-eligibility.js?v=20261011-cancellation-eligibility-1';
-import { mountTrashCollection, prepareTrashSection } from './trash-collection.js?v=20261012-production-1';
+import { mountTrashCollection, prepareTrashSection } from './trash-collection.js?v=20261130-calendar-1';
 import { troubleItems, otherTroubleGuides, mountTrouble, mountNoHotWater, mountToiletTrouble, mountAirConditionerTrouble, mountOtherTrouble, mountElectricityTrouble, splitGasGuide, mountGasTrouble, splitElectricityGuide, splitInternetGuide, splitKeyGuide } from './trouble.js?v=20261015-customer-regions-1';
 import { mountCancellationFlow } from './cancellation.js?v=20261012-production-1';
 import { guideGroups, groupTitles, sectionGroup, sectionTitle } from './navigation.js?v=20261011-key-equipment-1';

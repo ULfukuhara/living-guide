@@ -46,9 +46,6 @@
     <loc>https://guide.univ-life.com/?propertyNo=11300</loc>
   </url>
   <url>
-    <loc>https://guide.univ-life.com/?propertyNo=11400</loc>
-  </url>
-  <url>
     <loc>https://guide.univ-life.com/?propertyNo=11500</loc>
   </url>
   <url>
@@ -64,9 +61,6 @@
     <loc>https://guide.univ-life.com/?propertyNo=12100</loc>
   </url>
   <url>
-    <loc>https://guide.univ-life.com/?propertyNo=12200</loc>
-  </url>
-  <url>
     <loc>https://guide.univ-life.com/?propertyNo=12300</loc>
   </url>
   <url>
@@ -77,6 +71,9 @@
   </url>
   <url>
     <loc>https://guide.univ-life.com/?propertyNo=12600</loc>
+  </url>
+  <url>
+    <loc>https://guide.univ-life.com/?propertyNo=12700</loc>
   </url>
   <url>
     <loc>https://guide.univ-life.com/?propertyNo=12800</loc>
@@ -127,13 +124,13 @@
     <loc>https://guide.univ-life.com/?propertyNo=22700</loc>
   </url>
   <url>
-    <loc>https://guide.univ-life.com/?propertyNo=22800</loc>
-  </url>
-  <url>
     <loc>https://guide.univ-life.com/?propertyNo=23100</loc>
   </url>
   <url>
     <loc>https://guide.univ-life.com/?propertyNo=23200</loc>
+  </url>
+  <url>
+    <loc>https://guide.univ-life.com/?propertyNo=23900</loc>
   </url>
   <url>
     <loc>https://guide.univ-life.com/?propertyNo=24700</loc>
@@ -181,9 +178,6 @@
     <loc>https://guide.univ-life.com/?propertyNo=27600</loc>
   </url>
   <url>
-    <loc>https://guide.univ-life.com/?propertyNo=28000</loc>
-  </url>
-  <url>
     <loc>https://guide.univ-life.com/?propertyNo=28900</loc>
   </url>
   <url>
@@ -202,6 +196,24 @@
     <loc>https://guide.univ-life.com/?propertyNo=29900</loc>
   </url>
   <url>
+    <loc>https://guide.univ-life.com/?propertyNo=30100</loc>
+  </url>
+  <url>
+    <loc>https://guide.univ-life.com/?propertyNo=30200</loc>
+  </url>
+  <url>
+    <loc>https://guide.univ-life.com/?propertyNo=30300</loc>
+  </url>
+  <url>
+    <loc>https://guide.univ-life.com/?propertyNo=30400</loc>
+  </url>
+  <url>
+    <loc>https://guide.univ-life.com/?propertyNo=30500</loc>
+  </url>
+  <url>
+    <loc>https://guide.univ-life.com/?propertyNo=30600</loc>
+  </url>
+  <url>
     <loc>https://guide.univ-life.com/?propertyNo=30700</loc>
   </url>
   <url>
@@ -211,25 +223,85 @@
     <loc>https://guide.univ-life.com/?propertyNo=31000</loc>
   </url>
   <url>
+    <loc>https://guide.univ-life.com/?propertyNo=31100</loc>
+  </url>
+  <url>
     <loc>https://guide.univ-life.com/?propertyNo=31200</loc>
   </url>
   <url>
     <loc>https://guide.univ-life.com/?propertyNo=31300</loc>
   </url>
   <url>
+    <loc>https://guide.univ-life.com/?propertyNo=31500</loc>
+  </url>
+  <url>
+    <loc>https://guide.univ-life.com/?propertyNo=31600</loc>
+  </url>
+  <url>
     <loc>https://guide.univ-life.com/?propertyNo=31700</loc>
+  </url>
+  <url>
+    <loc>https://guide.univ-life.com/?propertyNo=31800</loc>
   </url>
   <url>
     <loc>https://guide.univ-life.com/?propertyNo=31900</loc>
   </url>
   <url>
+    <loc>https://guide.univ-life.com/?propertyNo=32100</loc>
+  </url>
+  <url>
     <loc>https://guide.univ-life.com/?propertyNo=40100</loc>
   </url>
   <url>
-    <loc>https://guide.univ-life.com/?propertyNo=44500</loc>
+    <loc>https://guide.univ-life.com/?propertyNo=40200</loc>
+  </url>
+  <url>
+    <loc>https://guide.univ-life.com/?propertyNo=40800</loc>
+  </url>
+  <url>
+    <loc>https://guide.univ-life.com/?propertyNo=40900</loc>
+  </url>
+  <url>
+    <loc>https://guide.univ-life.com/?propertyNo=41000</loc>
+  </url>
+  <url>
+    <loc>https://guide.univ-life.com/?propertyNo=41100</loc>
+  </url>
+  <url>
+    <loc>https://guide.univ-life.com/?propertyNo=41200</loc>
+  </url>
+  <url>
+    <loc>https://guide.univ-life.com/?propertyNo=41500</loc>
+  </url>
+  <url>
+    <loc>https://guide.univ-life.com/?propertyNo=41800</loc>
+  </url>
+  <url>
+    <loc>https://guide.univ-life.com/?propertyNo=41900</loc>
+  </url>
+  <url>
+    <loc>https://guide.univ-life.com/?propertyNo=42000</loc>
+  </url>
+  <url>
+    <loc>https://guide.univ-life.com/?propertyNo=42200</loc>
+  </url>
+  <url>
+    <loc>https://guide.univ-life.com/?propertyNo=44100</loc>
+  </url>
+  <url>
+    <loc>https://guide.univ-life.com/?propertyNo=44200</loc>
+  </url>
+  <url>
+    <loc>https://guide.univ-life.com/?propertyNo=44300</loc>
+  </url>
+  <url>
+    <loc>https://guide.univ-life.com/?propertyNo=45300</loc>
   </url>
   <url>
     <loc>https://guide.univ-life.com/?propertyNo=46100</loc>
+  </url>
+  <url>
+    <loc>https://guide.univ-life.com/?propertyNo=49000</loc>
   </url>
   <url>
     <loc>https://guide.univ-life.com/?propertyNo=50500</loc>
@@ -245,9 +317,6 @@
   </url>
   <url>
     <loc>https://guide.univ-life.com/?propertyNo=50900</loc>
-  </url>
-  <url>
-    <loc>https://guide.univ-life.com/?propertyNo=51000</loc>
   </url>
   <url>
     <loc>https://guide.univ-life.com/?propertyNo=51100</loc>
@@ -266,6 +335,9 @@
   </url>
   <url>
     <loc>https://guide.univ-life.com/?propertyNo=51900</loc>
+  </url>
+  <url>
+    <loc>https://guide.univ-life.com/?propertyNo=52000</loc>
   </url>
   <url>
     <loc>https://guide.univ-life.com/?propertyNo=52100</loc>
@@ -371,6 +443,9 @@
   </url>
   <url>
     <loc>https://guide.univ-life.com/?propertyNo=65100</loc>
+  </url>
+  <url>
+    <loc>https://guide.univ-life.com/?propertyNo=70100</loc>
   </url>
   <url>
     <loc>https://guide.univ-life.com/?propertyNo=70200</loc>

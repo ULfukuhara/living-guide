@@ -362,6 +362,11 @@ function render() {
     }
   }
   document.title = `${routeTitle}｜${guide.title}｜入居のしおり`;
+  // One page view per screen. Hash routes become paths; only the public property number is sent.
+  if (typeof window.gtag === 'function') {
+    const propertyNo = guide.propertyNo || new URLSearchParams(location.search).get('propertyNo') || '';
+    window.gtag('event', 'page_view', { page_title: document.title, page_location: `${location.origin}/v4/${route}${/^[0-9]+$/.test(propertyNo) ? '?propertyNo=' + propertyNo : ''}` });
+  }
 }
 initHeader();
 document.querySelector('#notice').textContent = BRAND.notice;

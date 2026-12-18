@@ -14,6 +14,19 @@
   <link rel="stylesheet" href="./trouble.css?v=20261012-other-spacing-1">
   <link rel="stylesheet" href="./theme.css?v=20261010-gas-link-1">
   <style>body.is-loading .home-header,body.is-loading .footer,body.is-loading .bottom-nav{visibility:hidden}body.is-loading{background:#f0f5f8}body.is-loading .status{max-width:460px;margin:32px auto;color:#607184}</style>
+  <!-- Google tag: same rule as V1. Room-specific URLs (token) are never measured. -->
+  <script>
+    if (!new URLSearchParams(location.search).has('token')) {
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      gtag('js', new Date());
+      gtag('config', 'G-LKMYKG189C', { send_page_view: false });
+      const analytics = document.createElement('script');
+      analytics.async = true;
+      analytics.src = 'https://www.googletagmanager.com/gtag/js?id=G-LKMYKG189C';
+      document.head.appendChild(analytics);
+    }
+  </script>
 </head>
 <body class="is-loading">
   <script>if(!location.hash||location.hash==='#home'){document.body.classList.add('is-home');}</script>
@@ -23,6 +36,6 @@
   <footer class="container footer"><p id="notice"></p><a id="currentGuide" href="/">現在の入居のしおりを見る ↗</a><p>© ユニヴ・ライフ株式会社</p></footer>
   <nav id="bottomNav" class="bottom-nav" aria-label="メインナビゲーション" hidden></nav>
   <noscript><style>body.is-loading .home-header,body.is-loading .footer{visibility:visible}</style><p class="container">このサイトを表示するにはJavaScriptを有効にしてください。</p></noscript>
-  <script type="module" src="./app.js?v=20261218-top-a-1"></script>
+  <script type="module" src="./app.js?v=20261218-analytics-1"></script>
 </body>
 </html>

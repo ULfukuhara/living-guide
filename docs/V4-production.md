@@ -49,3 +49,22 @@ V4公開前チェックの補助表は次物件用のひな型。11300の今回�
 
 ## V1との分離
 旧項目はV1用。V4専用のv4_section_variants列に項目名と本文variantのJSONを保存する。V4は専用設定を優先し、未指定の項目のみ旧項目を参照。V1用項目をV4量産のために上書きしない。暖房器具の旧値が不明な物件は推測しない。
+
+## V4単独運用（2026-12-18〜）
+
+V4はFirestoreを読まずに、Hostingの公開データ（`v4/data/`）で表示する。部屋専用URLだけが `postdials` を1件読む。設計は `docs/superpowers/specs/2026-12-18-v4-standalone-design.md`。
+
+- **物件設定の管理元:** `v4-data/properties/{物件No}.json`。管理表とFirestoreの `properties_shiori` はV1用で、V4には反映されない。V4の設定を変えるときは、このファイルを直す。
+- **本文:** これまでどおり `content_blocks` などのFirestore。書き出したときの内容で固定され、書き出して公開するまでV4には反映されない。
+- **部屋専用URL:** V4用に発行するときは `/v4/?token=…&propertyNo=…` とする。Firestoreが読めないときも物件の案内は表示できる。
+
+### 更新手順
+
+1. 本文を変えた場合は、前回の書き出しを元に、変えたvariantだけを読み直す（読み取りは数百件）。
+   `node tools/v4-export.mjs fetch <新しいフォルダ> --from <前回のフォルダ> --variants <variant,variant>`
+   全件の読み直し（`--full`）は約45,000件を読む。無料枠の1日分に近いので、通常は使わない。
+2. `node tools/v4-export.mjs build <フォルダ>` で `v4/data/` を作り直す。許可していない項目や部屋専用の値があると止まる。
+3. `node tools/v4-export.mjs compare <フォルダ>` で、全物件の表示が全件データと一致することを確かめる。
+4. `git diff` で変わった物件を確認し、ローカルで画面を確認してからデプロイする。
+
+テストは `node --test "tools/test/*.test.mjs"`。書き出したフォルダは `artifacts/` に置く（gitの管理外）。

@@ -7,52 +7,86 @@ import { buildGuide } from '../v4/guide-build.js';
 import { loadGuide } from '../v4/data.js';
 
 // V4 standalone data.
-//   fetch <dir>                              read-only Firestore export to <dir>
+//   fetch <dir> --from <old dir> [--variants a,b] [--with-properties]
+//        read-only. Copies <old dir>, re-reads the small collections and only the listed content variants.
+//   fetch <dir> --full [--with-properties]   read-only. Re-reads every content block (about 45,000 reads).
 //   init-properties <dir> [--restore <dir>] [--keep a,b]  create v4-data/properties (once); --keep leaves fields at the export value
 //   build <dir>                              regenerate v4/data from v4-data/properties and <dir>
 //   compare <dir> [--against-firestore]      compare the published files with the full export
+//                                            (--against-firestore needs an export made with --with-properties)
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const COLLECTIONS = ['properties_shiori', 'sections_master', 'guides_master', 'guides_master_raw', 'content_blocks', 'block_styles_master'];
+const SMALL_COLLECTIONS = ['sections_master', 'guides_master', 'guides_master_raw', 'block_styles_master'];
 const readJson = async file => JSON.parse(await fs.readFile(file, 'utf8'));
 const writeJson = (file, value) => fs.writeFile(file, JSON.stringify(value, null, 1) + '\n');
 const numeric = name => /^[0-9]+$/.test(name);
+const missingAsEmpty = error => { if (error.code === 'ENOENT') return []; throw error; };
+const byId = (a, b) => a.id.localeCompare(b.id);
+const variantOf = record => String(record.data.variant_key || 'base').trim();
+export const sortKeys = value => Array.isArray(value) ? value.map(sortKeys) : value && typeof value === 'object' ? Object.fromEntries(Object.keys(value).sort().map(k => [k, sortKeys(value[k])])) : value;
 
 export async function readExport(dir) {
   const raw = {};
-  for (const name of COLLECTIONS) raw[name] = await readJson(path.join(dir, name + '.json'));
+  for (const name of COLLECTIONS) raw[name] = await readJson(path.join(dir, name + '.json')).catch(name === 'properties_shiori' ? missingAsEmpty : error => { throw error; });
   return { raw, meta: await readJson(path.join(dir, '_meta.json')) };
 }
 
-async function firestoreGet() {
+// Replaces every block of the listed variants with the freshly read ones (removed blocks disappear).
+export function mergeVariants(previous, fresh, variants) {
+  return [...previous.filter(record => !variants.has(variantOf(record))), ...fresh].sort(byId);
+}
+
+async function firestoreClient() {
   const require = createRequire(import.meta.url), lib = process.env.FIREBASE_TOOLS_LIB || 'C:/Users/fukuhara/AppData/Roaming/npm-cache/_npx/ba4f1959e38407b5/node_modules/firebase-tools/lib/';
   const { configstore } = require(lib + 'configstore.js'), auth = require(lib + 'auth.js');
   const token = await auth.getAccessToken(configstore.get('tokens')?.refresh_token, configstore.get('loginScopes') || []);
-  const base = 'https://firestore.googleapis.com/v1/projects/univlife-kanri/databases/(default)/documents/';
-  return async (collection, pageToken) => {
-    const res = await fetch(base + collection + '?pageSize=300' + (pageToken ? '&pageToken=' + encodeURIComponent(pageToken) : ''), { headers: { Authorization: 'Bearer ' + token.access_token } });
-    if (!res.ok) throw new Error(`Firestore read failed ${collection} ${res.status}`);
-    return res.json();
+  const base = 'https://firestore.googleapis.com/v1/projects/univlife-kanri/databases/(default)/documents';
+  const headers = { Authorization: 'Bearer ' + token.access_token, 'Content-Type': 'application/json' };
+  // Firestore returns map fields in varying order; sort keys so repeated exports diff cleanly.
+  const record = d => ({ id: d.name.split('/').pop(), updateTime: d.updateTime, data: sortKeys(decodeFields(d.fields || {})) });
+  let reads = 0;
+  return {
+    get reads() { return reads; },
+    async list(collection) {
+      const records = [];
+      let pageToken;
+      do {
+        const res = await fetch(`${base}/${collection}?pageSize=300` + (pageToken ? '&pageToken=' + encodeURIComponent(pageToken) : ''), { headers });
+        if (!res.ok) throw new Error(`Firestore read failed ${collection} ${res.status}`);
+        const page = await res.json();
+        for (const d of page.documents || []) records.push(record(d));
+        pageToken = page.nextPageToken;
+      } while (pageToken);
+      reads += records.length;
+      return records.sort(byId);
+    },
+    async blocksOf(variants) {
+      const records = [];
+      for (let i = 0; i < variants.length; i += 30) {
+        const values = variants.slice(i, i + 30).map(stringValue => ({ stringValue }));
+        const res = await fetch(base + ':runQuery', { method: 'POST', headers, body: JSON.stringify({ structuredQuery: { from: [{ collectionId: 'content_blocks' }], where: { fieldFilter: { field: { fieldPath: 'variant_key' }, op: 'IN', value: { arrayValue: { values } } } } } }) });
+        if (!res.ok) throw new Error('Firestore query failed content_blocks ' + res.status);
+        for (const item of await res.json()) if (item.document) records.push(record(item.document));
+      }
+      reads += Math.max(records.length, 1);
+      return records.sort(byId);
+    }
   };
 }
 
-async function fetchExport(dir) {
-  const get = await firestoreGet();
+async function fetchExport(dir, { from, variants = [], full = false, withProperties = false }) {
+  if (!full && !from) throw new Error('Give --from <previous export> (and --variants), or --full to re-read every block (about 45,000 reads)');
+  if ((await fs.readdir(dir).catch(() => [])).length) throw new Error('Output directory must be new or empty');
+  const client = await firestoreClient();
   await fs.mkdir(dir, { recursive: true });
   const counts = {};
-  for (const name of COLLECTIONS) {
-    const records = [];
-    let pageToken;
-    do {
-      const page = await get(name, pageToken);
-      for (const d of page.documents || []) records.push({ id: d.name.split('/').pop(), updateTime: d.updateTime, data: decodeFields(d.fields || {}) });
-      pageToken = page.nextPageToken;
-    } while (pageToken);
-    records.sort((a, b) => a.id.localeCompare(b.id));
-    await writeJson(path.join(dir, name + '.json'), records);
-    counts[name] = records.length;
-  }
-  await writeJson(path.join(dir, '_meta.json'), { fetchedAt: new Date().toISOString(), counts });
-  console.log(JSON.stringify(counts));
+  const save = async (name, records) => { await writeJson(path.join(dir, name + '.json'), records); counts[name] = records.length; };
+  for (const name of SMALL_COLLECTIONS) await save(name, await client.list(name));
+  if (withProperties) await save('properties_shiori', await client.list('properties_shiori'));
+  if (full) await save('content_blocks', await client.list('content_blocks'));
+  else await save('content_blocks', mergeVariants(await readJson(path.join(from, 'content_blocks.json')), variants.length ? await client.blocksOf(variants) : [], new Set(variants)));
+  await writeJson(path.join(dir, '_meta.json'), { fetchedAt: new Date().toISOString(), base: full ? null : path.resolve(from), refreshedVariants: full ? 'all' : variants, reads: client.reads, counts });
+  console.log(JSON.stringify({ reads: client.reads, counts }));
 }
 
 const propertiesDir = path.join(root, 'v4-data', 'properties');
@@ -61,6 +95,7 @@ async function initProperties(dir, restoreDir, keep = []) {
   const existing = await fs.readdir(propertiesDir).catch(() => []);
   if (existing.length) throw new Error('v4-data/properties already exists; edit the files instead');
   const { raw } = await readExport(dir);
+  if (!raw.properties_shiori.length) throw new Error('init-properties needs an export made with --with-properties');
   await fs.mkdir(propertiesDir, { recursive: true });
   const restored = [];
   for (const { id, data } of raw.properties_shiori) {
@@ -116,6 +151,7 @@ export async function build(dir, { outDir = path.join(root, 'v4', 'data'), prope
 export async function compare(dir, { outDir = path.join(root, 'v4', 'data'), properties, againstFirestore = false } = {}) {
   const { raw } = await readExport(dir);
   properties ||= await readProperties();
+  if (againstFirestore && !raw.properties_shiori.length) throw new Error('--against-firestore needs an export made with --with-properties');
   const firestore = Object.fromEntries(raw.properties_shiori.map(r => [r.id, r.data]));
   const fetchJson = async p => readJson(path.join(outDir, p.replace(/^\/v4\/data\//, ''))).catch(e => { if (e.code === 'ENOENT') return null; throw e; });
   const differences = [];
@@ -135,9 +171,9 @@ export async function compare(dir, { outDir = path.join(root, 'v4', 'data'), pro
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const [mode, dir, ...options] = process.argv.slice(2);
   if (!dir) throw new Error('Usage: node tools/v4-export.mjs fetch|init-properties|build|compare <dir> [options]');
-  if (mode === 'fetch') await fetchExport(dir);
+  const option = name => { const i = options.indexOf(name); return i < 0 ? null : options[i + 1]; };
+  if (mode === 'fetch') await fetchExport(dir, { from: option('--from'), variants: (option('--variants') || '').split(',').map(v => v.trim()).filter(Boolean), full: options.includes('--full'), withProperties: options.includes('--with-properties') });
   else if (mode === 'init-properties') {
-    const option = name => { const i = options.indexOf(name); return i < 0 ? null : options[i + 1]; };
     await initProperties(dir, option('--restore'), (option('--keep') || '').split(',').filter(Boolean));
   }
   else if (mode === 'build') console.log(JSON.stringify(await build(dir)));

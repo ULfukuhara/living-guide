@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-import { build, compare } from '../v4-export.mjs';
+import { build, compare, mergeVariants, readExport, sortKeys } from '../v4-export.mjs';
 
 async function fixture() {
   const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'v4-export-'));
@@ -51,4 +51,22 @@ test('compare reports a difference from the source property', async () => {
   await fs.writeFile(path.join(dir, 'properties_shiori.json'), JSON.stringify([{ id: '10100', data: { ...properties[0].property, trash: 'FALSE' } }, { id: '10200', data: properties[1].property }]));
   const diff = await compare(dir, { outDir, properties, againstFirestore: true });
   assert.deepEqual(diff.map(d => [d.propertyNo, d.sections]), [['10100', ['trash']]]);
+});
+
+test('mergeVariants replaces only the listed variants, dropping removed blocks', () => {
+  const rec = (id, v) => ({ id, data: { variant_key: v } });
+  const merged = mergeVariants([rec('a', 'x'), rec('b', 'y'), rec('c', 'y')], [rec('d', 'y')], new Set(['y']));
+  assert.deepEqual(merged.map(r => r.id), ['a', 'd']);
+});
+
+test('an export without properties reads as empty and blocks --against-firestore', async () => {
+  const dir = await fixture(), outDir = path.join(dir, 'out');
+  await fs.rm(path.join(dir, 'properties_shiori.json'));
+  assert.deepEqual((await readExport(dir)).raw.properties_shiori, []);
+  await build(dir, { outDir, properties });
+  await assert.rejects(compare(dir, { outDir, properties, againstFirestore: true }), /with-properties/);
+});
+
+test('sortKeys orders nested map keys and keeps arrays', () => {
+  assert.equal(JSON.stringify(sortKeys({ b: { y: 1, x: [{ d: 1, c: 2 }] }, a: 0 })), '{"a":0,"b":{"x":[{"c":2,"d":1}],"y":1}}');
 });

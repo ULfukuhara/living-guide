@@ -8,7 +8,7 @@ import { loadGuide } from '../v4/data.js';
 
 // V4 standalone data.
 //   fetch <dir>                              read-only Firestore export to <dir>
-//   init-properties <dir> [--restore <dir>]   create v4-data/properties from the export (once)
+//   init-properties <dir> [--restore <dir>] [--keep a,b]  create v4-data/properties (once); --keep leaves fields at the export value
 //   build <dir>                              regenerate v4/data from v4-data/properties and <dir>
 //   compare <dir> [--against-firestore]      compare the published files with the full export
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -57,7 +57,7 @@ async function fetchExport(dir) {
 
 const propertiesDir = path.join(root, 'v4-data', 'properties');
 
-async function initProperties(dir, restoreDir) {
+async function initProperties(dir, restoreDir, keep = []) {
   const existing = await fs.readdir(propertiesDir).catch(() => []);
   if (existing.length) throw new Error('v4-data/properties already exists; edit the files instead');
   const { raw } = await readExport(dir);
@@ -70,6 +70,7 @@ async function initProperties(dir, restoreDir) {
     const plan = planFile && await readJson(planFile).catch(error => { if (error.code === 'ENOENT') return null; throw error; });
     if (plan) {
       const fields = publicProperty(decodeFields(plan.propertyFields));
+      for (const field of keep) delete fields[field]; // decided after the plan; keep the current value
       const changes = Object.entries(fields).filter(([k, v]) => JSON.stringify(property[k]) !== JSON.stringify(v)).map(([k, v]) => ({ field: k, from: property[k] ?? null, to: v }));
       Object.assign(property, fields);
       restored.push({ propertyNo: id, changes });
@@ -135,7 +136,10 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const [mode, dir, ...options] = process.argv.slice(2);
   if (!dir) throw new Error('Usage: node tools/v4-export.mjs fetch|init-properties|build|compare <dir> [options]');
   if (mode === 'fetch') await fetchExport(dir);
-  else if (mode === 'init-properties') await initProperties(dir, options[0] === '--restore' ? options[1] : null);
+  else if (mode === 'init-properties') {
+    const option = name => { const i = options.indexOf(name); return i < 0 ? null : options[i + 1]; };
+    await initProperties(dir, option('--restore'), (option('--keep') || '').split(',').filter(Boolean));
+  }
   else if (mode === 'build') console.log(JSON.stringify(await build(dir)));
   else if (mode === 'compare') {
     const differences = await compare(dir, { againstFirestore: options.includes('--against-firestore') });

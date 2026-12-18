@@ -1,0 +1,297 @@
+{
+ "version": 1,
+ "generatedAt": "2026-12-18T05:53:09.091Z",
+ "masters": [
+  {
+   "id": "air_conditioner",
+   "data": {
+    "summary": "エアコンの使い方やトラブル時の確認ポイントについてのご案内です。",
+    "label_ja": "エアコン",
+    "icon": "snowflake",
+    "order": 180,
+    "group": "設備・トラブル"
+   }
+  },
+  {
+   "id": "bicycle_space",
+   "data": {
+    "order": 50,
+    "label_ja": "自転車置き場",
+    "group": "入居の基本",
+    "icon": "bike",
+    "summary": "自転車の駐輪場所やルールのご案内です。"
+   }
+  },
+  {
+   "id": "bike_parking",
+   "data": {
+    "label_ja": "駐輪場",
+    "icon": "bike",
+    "summary": "バイク契約・利用マナーのご案内です。",
+    "group": "駐輪・駐車",
+    "order": 190
+   }
+  },
+  {
+   "id": "cancellation",
+   "data": {
+    "group": "契約・費用",
+    "icon": "log-out",
+    "order": 230,
+    "label_ja": "解約・退去手続き",
+    "summary": "解約申請から退去精算までの流れをご案内します。"
+   }
+  },
+  {
+   "id": "car_parking",
+   "data": {
+    "label_ja": "駐車場",
+    "summary": "駐車場契約・利用マナーのご案内です。",
+    "icon": "car",
+    "order": 200,
+    "group": "駐輪・駐車"
+   }
+  },
+  {
+   "id": "common_area",
+   "data": {
+    "group": "生活ルール・マナー",
+    "icon": "building",
+    "summary": "廊下・エントランスなど共用部の利用マナーのご案内です。",
+    "order": 120,
+    "label_ja": "共用部の使用"
+   }
+  },
+  {
+   "id": "delivery_box",
+   "data": {
+    "label_ja": "宅配ボックス",
+    "icon": "package",
+    "summary": "宅配ボックスの利用方法と注意点についてのご案内です。",
+    "group": "入居の基本",
+    "order": 40
+   }
+  },
+  {
+   "id": "drainage",
+   "data": {
+    "label_ja": "排水",
+    "order": 160,
+    "summary": "排水詰まりの防止や対処方法のご案内です。",
+    "icon": "waves",
+    "group": "設備・トラブル"
+   }
+  },
+  {
+   "id": "electricity",
+   "data": {
+    "order": 70,
+    "group": "ライフライン",
+    "summary": "電気の契約方法やブレーカーの説明です。",
+    "icon": "zap",
+    "label_ja": "電気"
+   }
+  },
+  {
+   "id": "expenses",
+   "data": {
+    "summary": "修繕費用の負担区分や入居中の費用ルールについてのご案内です。",
+    "icon": "calculator",
+    "label_ja": "入居中の費用負担",
+    "group": "契約・費用",
+    "order": 220
+   }
+  },
+  {
+   "id": "gas",
+   "data": {
+    "summary": "ガスの開栓方法や緊急時の対応についてのご案内です。",
+    "order": 80,
+    "icon": "flame",
+    "label_ja": "ガス",
+    "group": "ライフライン"
+   }
+  },
+  {
+   "id": "heater",
+   "data": {
+    "order": 180,
+    "group": "設備・トラブル",
+    "label_ja": "暖房器具",
+    "summary": "暖房器具利用時の注意点のご案内です。",
+    "icon": "thermometer"
+   }
+  },
+  {
+   "id": "internet",
+   "data": {
+    "summary": "インターネットの設定や利用開始についてのご案内です。",
+    "label_ja": "インターネット",
+    "order": 100,
+    "icon": "wifi",
+    "group": "ライフライン"
+   }
+  },
+  {
+   "id": "key",
+   "data": {
+    "summary": "鍵の管理方法や紛失時の対応についてのご案内です。",
+    "order": 20,
+    "icon": "key",
+    "group": "入居の基本",
+    "label_ja": "鍵"
+   }
+  },
+  {
+   "id": "kurasapo_connect",
+   "data": {
+    "group": "入居の基本",
+    "label_ja": "くらさぽコネクト",
+    "icon": "smartphone",
+    "order": 1,
+    "summary": "設備の不具合やお困りごとは、入居者様向けアプリからご連絡ください。\r\n写真を添付して送信でき、対応がスムーズです。"
+   }
+  },
+  {
+   "id": "mailbox",
+   "data": {
+    "icon": "mail",
+    "summary": "郵便受けの利用方法と注意点についてのご案内です。",
+    "group": "入居の基本",
+    "label_ja": "メールボックス",
+    "order": 30
+   }
+  },
+  {
+   "id": "management_other",
+   "data": {
+    "label_ja": "アンケート",
+    "summary": "管理サービスに関するアンケート",
+    "order": 260,
+    "icon": "clipboard-list",
+    "group": "その他"
+   }
+  },
+  {
+   "id": "moving",
+   "data": {
+    "label_ja": "引っ越し・入居の流れ",
+    "icon": "truck",
+    "group": "入居の基本",
+    "summary": "入退去時の流れや注意点についてのご案内です。",
+    "order": 10
+   }
+  },
+  {
+   "id": "noise",
+   "data": {
+    "label_ja": "騒音",
+    "order": 150,
+    "group": "生活ルール・マナー",
+    "icon": "volume",
+    "summary": "騒音トラブル防止に関するご案内です。"
+   }
+  },
+  {
+   "id": "pets",
+   "data": {
+    "icon": "paw-print",
+    "group": "生活ルール・マナー",
+    "label_ja": "ペットの飼育",
+    "order": 130,
+    "summary": "ペット飼育の可否やルールのご案内です。"
+   }
+  },
+  {
+   "id": "plumbing",
+   "data": {
+    "order": 160,
+    "label_ja": "水まわり全般",
+    "group": "設備・トラブル",
+    "summary": "排水・水漏れ・湿気対策など水まわり全般のご案内です。",
+    "icon": "droplet"
+   }
+  },
+  {
+   "id": "room_equipment",
+   "data": {
+    "icon": "home",
+    "group": "入居の基本",
+    "order": 60,
+    "summary": "室内設備の確認や不具合時の対応についてのご案内です。",
+    "label_ja": "室内設備"
+   }
+  },
+  {
+   "id": "sales",
+   "data": {
+    "summary": "訪問販売への対応方法や防犯のポイントについてのご案内です。",
+    "order": 210,
+    "icon": "shield",
+    "group": "安全・防犯",
+    "label_ja": "訪問販売・セールス"
+   }
+  },
+  {
+   "id": "special_note",
+   "data": {
+    "label_ja": "特記事項・その他",
+    "icon": "info",
+    "group": "その他",
+    "summary": "注意事項のご案内になります。",
+    "order": 240
+   }
+  },
+  {
+   "id": "toilet",
+   "data": {
+    "summary": "トイレの使い方や詰まり防止のご案内です。",
+    "order": 140,
+    "group": "生活ルール・マナー",
+    "label_ja": "トイレの使用",
+    "icon": "toilet"
+   }
+  },
+  {
+   "id": "trash",
+   "data": {
+    "summary": "分別方法や収集日のご案内です。",
+    "label_ja": "ゴミ出し",
+    "order": 110,
+    "icon": "trash",
+    "group": "生活ルール・マナー"
+   }
+  },
+  {
+   "id": "usac",
+   "data": {
+    "icon": "life-buoy",
+    "label_ja": "ユーザック入居者バックアップ",
+    "summary": "USAC ご案内パンフレット（PDF）",
+    "group": "入居の基本",
+    "order": 250
+   }
+  },
+  {
+   "id": "ventilation",
+   "data": {
+    "label_ja": "換気",
+    "summary": "結露やカビを防ぐための適切な換気方法についてのご案内です。",
+    "order": 170,
+    "icon": "wind",
+    "group": "設備・トラブル"
+   }
+  },
+  {
+   "id": "water",
+   "data": {
+    "icon": "droplet",
+    "group": "ライフライン",
+    "summary": "水道の利用方法や断水時のご案内です。",
+    "label_ja": "水道",
+    "order": 90
+   }
+  }
+ ],
+ "styles": []
+}

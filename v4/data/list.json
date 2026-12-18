@@ -1,0 +1,954 @@
+{
+ "version": 1,
+ "generatedAt": "2026-12-18T05:53:09.091Z",
+ "properties": [
+  {
+   "no": "10100",
+   "name": "尚志ハウス",
+   "address": "大阪府大阪市城東区野江4-4-3",
+   "variant_key": "jotoku"
+  },
+  {
+   "no": "10200",
+   "name": "カーサ御崎",
+   "address": "大阪府大阪市住之江区御崎3-2-8",
+   "variant_key": "suminoeku"
+  },
+  {
+   "no": "10300",
+   "name": "GranPino武庫川",
+   "address": "兵庫県西宮市笠屋町13-6",
+   "variant_key": "nisinomiya"
+  },
+  {
+   "no": "10400",
+   "name": "コンセール愛宕山",
+   "address": "兵庫県西宮市愛宕山10-55",
+   "variant_key": "nisinomiya"
+  },
+  {
+   "no": "10500",
+   "name": "グランデ・アステール芦屋",
+   "address": "兵庫県芦屋市楠町15-2",
+   "variant_key": "ashiya"
+  },
+  {
+   "no": "10600",
+   "name": "フローラルハイツ服部",
+   "address": "大阪府豊中市服部本町4-1-10",
+   "variant_key": "toyonaka"
+  },
+  {
+   "no": "10700",
+   "name": "平和ビル",
+   "address": "兵庫県西宮市津門呉羽町1-34",
+   "variant_key": "nisinomiya"
+  },
+  {
+   "no": "10800",
+   "name": "コンセール上ヶ原",
+   "address": "兵庫県西宮市上ヶ原２番町3-62",
+   "variant_key": "nisinomiya"
+  },
+  {
+   "no": "10900",
+   "name": "ベア・ベリー",
+   "address": "兵庫県西宮市北昭和町14－9",
+   "variant_key": "nisinomiya"
+  },
+  {
+   "no": "11000",
+   "name": "DO・Z",
+   "address": "大阪府大阪市淀川区木川東3-3-27",
+   "variant_key": "yodogawaku"
+  },
+  {
+   "no": "11100",
+   "name": "M&Mウメダイースト",
+   "address": "大阪府大阪市北区西天満6-4-9",
+   "variant_key": "kitaku"
+  },
+  {
+   "no": "11200",
+   "name": "フロン・ツオーネ",
+   "address": "大阪府豊中市曽根西町3-1-20",
+   "variant_key": "toyonaka"
+  },
+  {
+   "no": "11300",
+   "name": "Casaネッビア",
+   "address": "大阪府吹田市千里山霧が丘8-1",
+   "variant_key": "suita"
+  },
+  {
+   "no": "11500",
+   "name": "コンセール裕恵",
+   "address": "大阪府大阪市淀川区木川西3-6-28",
+   "variant_key": "yodogawaku"
+  },
+  {
+   "no": "11600",
+   "name": "アルファ帝塚山",
+   "address": "大阪府大阪市住吉区東粉浜2-13-4",
+   "variant_key": "sumiyoshiku"
+  },
+  {
+   "no": "11700",
+   "name": "ベルエアー",
+   "address": "大阪府大阪市北区中崎西1-5-4",
+   "variant_key": "kitaku"
+  },
+  {
+   "no": "11800",
+   "name": "クレール相川",
+   "address": "大阪府大阪市東淀川区相川3-4-12",
+   "variant_key": "higashiyodogawaku"
+  },
+  {
+   "no": "12100",
+   "name": "エテルノヨシダ",
+   "address": "大阪府大阪市淀川区十三東1-15-3",
+   "variant_key": "yodogawaku"
+  },
+  {
+   "no": "12300",
+   "name": "小松・パラッツオ旧源蔵町",
+   "address": "大阪府大阪市北区西天満3-3-18",
+   "variant_key": "kitaku"
+  },
+  {
+   "no": "12400",
+   "name": "ウェスツオーネ",
+   "address": "大阪府豊中市曽根西町3-1-10",
+   "variant_key": "toyonaka"
+  },
+  {
+   "no": "12500",
+   "name": "ドライバウム江坂",
+   "address": "大阪府吹田市垂水町3-6-25",
+   "variant_key": "suita"
+  },
+  {
+   "no": "12600",
+   "name": "IsGrande",
+   "address": "大阪府大阪市東淀川区下新庄6-12-12",
+   "variant_key": "higashiyodogawaku"
+  },
+  {
+   "no": "12700",
+   "name": "グリーンロード白島",
+   "address": "大阪府箕面市白島3-4-8",
+   "variant_key": "minoo"
+  },
+  {
+   "no": "12800",
+   "name": "KsSQUAREESAKA",
+   "address": "大阪府吹田市江坂町2-2-12",
+   "variant_key": "suita"
+  },
+  {
+   "no": "13000",
+   "name": "フローレンス江坂",
+   "address": "大阪府吹田市広芝町9-9",
+   "variant_key": "suita"
+  },
+  {
+   "no": "13100",
+   "name": "ルミネ・ソレイユ2",
+   "address": "大阪府吹田市垂水町2-2-36",
+   "variant_key": "suita"
+  },
+  {
+   "no": "20100",
+   "name": "藤マンション",
+   "address": "大阪府豊中市服部本町1-6-27",
+   "variant_key": "toyonaka"
+  },
+  {
+   "no": "20200",
+   "name": "ヒルバレー阪口",
+   "address": "大阪府吹田市上山手町29-5",
+   "variant_key": "suita"
+  },
+  {
+   "no": "20400",
+   "name": "MAISONCERCLE",
+   "address": "大阪府豊中市稲津町1-5-34",
+   "variant_key": "toyonaka"
+  },
+  {
+   "no": "20500",
+   "name": "大阪謄写館ビル",
+   "address": "大阪府大阪市北区天神橋3-2-13",
+   "variant_key": "kitaku"
+  },
+  {
+   "no": "20700",
+   "name": "カーサ水堂",
+   "address": "兵庫県尼崎市水堂町1-21-22",
+   "variant_key": "amagasaki"
+  },
+  {
+   "no": "21100",
+   "name": "カームヒルズ1",
+   "address": "大阪府吹田市佐井寺2-12-14",
+   "variant_key": "suita"
+  },
+  {
+   "no": "21200",
+   "name": "カームヒルズ2",
+   "address": "大阪府吹田市佐井寺2-12-16",
+   "variant_key": "suita"
+  },
+  {
+   "no": "21300",
+   "name": "メゾンラフィネ",
+   "address": "大阪府大阪市東淀川区下新庄4-3-5",
+   "variant_key": "higashiyodogawaku"
+  },
+  {
+   "no": "21400",
+   "name": "ル・ウエスト・チトセ",
+   "address": "大阪府吹田市山手町3-35-17",
+   "variant_key": "suita"
+  },
+  {
+   "no": "21500",
+   "name": "ル・イースト・チトセ",
+   "address": "大阪府吹田市山手町3-35-20",
+   "variant_key": "suita"
+  },
+  {
+   "no": "21800",
+   "name": "Art21",
+   "address": "大阪府大阪市東淀川区相川3-1-13",
+   "variant_key": "higashiyodogawaku"
+  },
+  {
+   "no": "22600",
+   "name": "阪口ハイツ",
+   "address": "大阪府大阪市東淀川区菅原6-13-3",
+   "variant_key": "higashiyodogawaku"
+  },
+  {
+   "no": "22700",
+   "name": "フェリス山手",
+   "address": "大阪府吹田市山手町4-4-21",
+   "variant_key": "suita"
+  },
+  {
+   "no": "23100",
+   "name": "フェリス千里山",
+   "address": "大阪府吹田市千里山西1-1-11",
+   "variant_key": "suita"
+  },
+  {
+   "no": "23200",
+   "name": "VIVID円山",
+   "address": "大阪府吹田市円山町20-23",
+   "variant_key": "suita"
+  },
+  {
+   "no": "23900",
+   "name": "ラクーン箕面",
+   "address": "大阪府箕面市箕面6-6-45",
+   "variant_key": "minoo"
+  },
+  {
+   "no": "24700",
+   "name": "泉町ロイヤルハイツA棟",
+   "address": "大阪府吹田市泉町4-39-25",
+   "variant_key": "suita"
+  },
+  {
+   "no": "24800",
+   "name": "泉町ロイヤルハイツC棟",
+   "address": "大阪府吹田市泉町4-38-35",
+   "variant_key": "suita"
+  },
+  {
+   "no": "26000",
+   "name": "グラン藤",
+   "address": "大阪府吹田市山手町3-35-12",
+   "variant_key": "suita"
+  },
+  {
+   "no": "26500",
+   "name": "ハイアットコート薮野",
+   "address": "大阪府大阪市福島区吉野2-8-8",
+   "variant_key": "fukushimaku"
+  },
+  {
+   "no": "26600",
+   "name": "プチセンリヤマ",
+   "address": "大阪府吹田市千里山東1-16-1",
+   "variant_key": "suita"
+  },
+  {
+   "no": "26700",
+   "name": "セレーン清和園",
+   "address": "大阪府吹田市清和園町23-4",
+   "variant_key": "suita"
+  },
+  {
+   "no": "26800",
+   "name": "サングレード千里",
+   "address": "大阪府吹田市千里山東3-6-18",
+   "variant_key": "suita"
+  },
+  {
+   "no": "26900",
+   "name": "千里山サンライズ",
+   "address": "大阪府吹田市千里山東3-6-19",
+   "variant_key": "suita"
+  },
+  {
+   "no": "27000",
+   "name": "ウェストフィールドNo3",
+   "address": "大阪府吹田市上山手町8-4",
+   "variant_key": "suita"
+  },
+  {
+   "no": "27100",
+   "name": "ウェストフィールドNo4",
+   "address": "大阪府吹田市上山手町8-1",
+   "variant_key": "suita"
+  },
+  {
+   "no": "27200",
+   "name": "ウェストフィールドNo5",
+   "address": "大阪府吹田市上山手町13-8",
+   "variant_key": "suita"
+  },
+  {
+   "no": "27300",
+   "name": "タウンズマンション下村",
+   "address": "大阪府大阪市淀川区木川東4-16-16",
+   "variant_key": "yodogawaku"
+  },
+  {
+   "no": "27400",
+   "name": "千里東壱番館",
+   "address": "大阪府吹田市千里山東1-16-20",
+   "variant_key": "suita"
+  },
+  {
+   "no": "27500",
+   "name": "グランフォルム",
+   "address": "大阪府吹田市上山手町1-20",
+   "variant_key": "suita"
+  },
+  {
+   "no": "27600",
+   "name": "ウェストフィールドNo6",
+   "address": "大阪府吹田市朝日が丘町50-17",
+   "variant_key": "suita"
+  },
+  {
+   "no": "28900",
+   "name": "LANITOYONAKA",
+   "address": "大阪府豊中市庄内西町2-25-16",
+   "variant_key": "toyonaka"
+  },
+  {
+   "no": "29000",
+   "name": "エレガンス3",
+   "address": "大阪府吹田市千里山東4-47-1",
+   "variant_key": "suita"
+  },
+  {
+   "no": "29200",
+   "name": "セレーン片山",
+   "address": "大阪府吹田市片山町2-11-45",
+   "variant_key": "suita"
+  },
+  {
+   "no": "29300",
+   "name": "S・フルール千里",
+   "address": "大阪府吹田市原町2-39-4",
+   "variant_key": "suita"
+  },
+  {
+   "no": "29800",
+   "name": "CRUM-1",
+   "address": "大阪府大阪市淀川区木川西4-1-37",
+   "variant_key": "yodogawaku"
+  },
+  {
+   "no": "29900",
+   "name": "FmaisonLible3",
+   "address": "大阪府大阪市平野区加美東4-4-12",
+   "variant_key": "hiranoku"
+  },
+  {
+   "no": "30100",
+   "name": "フィオーレ南平台",
+   "address": "大阪府高槻市南平台3-29-18",
+   "variant_key": "takatsuki"
+  },
+  {
+   "no": "30200",
+   "name": "エトワール田中",
+   "address": "大阪府高槻市宮田町1-25-8",
+   "variant_key": "takatsuki"
+  },
+  {
+   "no": "30300",
+   "name": "ジュネスコート",
+   "address": "大阪府高槻市宮田町1-25-9",
+   "variant_key": "takatsuki"
+  },
+  {
+   "no": "30400",
+   "name": "リュミエール北園",
+   "address": "大阪府高槻市北園町4-25",
+   "variant_key": "takatsuki"
+  },
+  {
+   "no": "30500",
+   "name": "ノイレーベン古曽部",
+   "address": "大阪府高槻市古曽部町2-21-6",
+   "variant_key": "takatsuki"
+  },
+  {
+   "no": "30600",
+   "name": "ユニバーサルコート",
+   "address": "大阪府茨木市中総持寺町10-23",
+   "variant_key": "ibaraki"
+  },
+  {
+   "no": "30700",
+   "name": "ヤーデンハウス",
+   "address": "大阪府茨木市宮元町10-14",
+   "variant_key": "ibaraki"
+  },
+  {
+   "no": "30800",
+   "name": "ドームイバロード",
+   "address": "大阪府茨木市西中条町3-8",
+   "variant_key": "ibaraki"
+  },
+  {
+   "no": "31000",
+   "name": "レーベンハイム",
+   "address": "大阪府高槻市城北町2-3-11",
+   "variant_key": "takatsuki"
+  },
+  {
+   "no": "31100",
+   "name": "ブラオ高槻",
+   "address": "大阪府高槻市古曽部町2-19-16",
+   "variant_key": "takatsuki"
+  },
+  {
+   "no": "31200",
+   "name": "ルーセントパークショア",
+   "address": "大阪府吹田市岸部南1-9-26",
+   "variant_key": "suita"
+  },
+  {
+   "no": "31300",
+   "name": "WestAMA",
+   "address": "大阪府高槻市安満西の町11-10",
+   "variant_key": "takatsuki"
+  },
+  {
+   "no": "31500",
+   "name": "ラヴィクレールコソベ",
+   "address": "大阪府高槻市古曽部町1-25-6",
+   "variant_key": "takatsuki"
+  },
+  {
+   "no": "31600",
+   "name": "ガルリ高槻",
+   "address": "大阪府高槻市明田町１－１６",
+   "variant_key": "takatsuki"
+  },
+  {
+   "no": "31700",
+   "name": "アーブルヴィレッジ",
+   "address": "大阪府高槻市真上町1-13-18",
+   "variant_key": "takatsuki"
+  },
+  {
+   "no": "31800",
+   "name": "GalerieTAKATSUKIEST",
+   "address": "大阪府高槻市高槻町6-11",
+   "variant_key": "takatsuki"
+  },
+  {
+   "no": "31900",
+   "name": "ShaMaisonForena",
+   "address": "大阪府茨木市宮元町2-24",
+   "variant_key": "ibaraki"
+  },
+  {
+   "no": "32100",
+   "name": "LagoPrimaveraKOSOBE",
+   "address": "大阪府高槻市古曽部町2-14-7",
+   "variant_key": "takatsuki"
+  },
+  {
+   "no": "40100",
+   "name": "YousCourt",
+   "address": "大阪府茨木市宮元町1-13",
+   "variant_key": "ibaraki"
+  },
+  {
+   "no": "40200",
+   "name": "ラ・メール",
+   "address": "大阪府高槻市古曽部町1-11-6",
+   "variant_key": "takatsuki"
+  },
+  {
+   "no": "40800",
+   "name": "フェリーチェ古曽部",
+   "address": "大阪府高槻市古曽部町2丁目12-24",
+   "variant_key": "takatsuki"
+  },
+  {
+   "no": "40900",
+   "name": "フェリーチェ芥川",
+   "address": "大阪府高槻市芥川町2-20-10",
+   "variant_key": "takatsuki"
+  },
+  {
+   "no": "41000",
+   "name": "ホーミーレジデンス",
+   "address": "大阪府高槻市宮田町3-4-1",
+   "variant_key": "takatsuki"
+  },
+  {
+   "no": "41100",
+   "name": "カステロミューラー",
+   "address": "大阪府高槻市城北町1-5-12",
+   "variant_key": "takatsuki"
+  },
+  {
+   "no": "41200",
+   "name": "ベラ・ヴィッタ古曽部",
+   "address": "大阪府高槻市古曽部町1-7-5",
+   "variant_key": "takatsuki"
+  },
+  {
+   "no": "41500",
+   "name": "メゾンヴェール月見町1",
+   "address": "大阪府高槻市月見町2-25",
+   "variant_key": "takatsuki"
+  },
+  {
+   "no": "41800",
+   "name": "パラッツオ",
+   "address": "大阪府高槻市天神町1-11-22",
+   "variant_key": "takatsuki"
+  },
+  {
+   "no": "41900",
+   "name": "Neo天川",
+   "address": "大阪府高槻市天川新町11-7,8",
+   "variant_key": "takatsuki"
+  },
+  {
+   "no": "42000",
+   "name": "Ysヴィラ",
+   "address": "大阪府高槻市古曽部町3-4-3",
+   "variant_key": "takatsuki"
+  },
+  {
+   "no": "42200",
+   "name": "高槻ハイム",
+   "address": "大阪府高槻市高槻町2-16",
+   "variant_key": "takatsuki"
+  },
+  {
+   "no": "44100",
+   "name": "COPULAWEST",
+   "address": "大阪府高槻市安満中の町14-9",
+   "variant_key": "takatsuki"
+  },
+  {
+   "no": "44200",
+   "name": "COPULAEAST",
+   "address": "大阪府高槻市安満中の町14-9",
+   "variant_key": "takatsuki"
+  },
+  {
+   "no": "44300",
+   "name": "メイビスタ高槻",
+   "address": "大阪府高槻市芥川町1-10-26",
+   "variant_key": "takatsuki"
+  },
+  {
+   "no": "45300",
+   "name": "NKレジデンスたかつき",
+   "address": "大阪府高槻市上田辺10-25",
+   "variant_key": "takatsuki"
+  },
+  {
+   "no": "46100",
+   "name": "DOIBARAKI",
+   "address": "大阪府茨木市竹橋町3-11",
+   "variant_key": "ibaraki"
+  },
+  {
+   "no": "49000",
+   "name": "NEVESALICE",
+   "address": "大阪府高槻市川西町2-23-7",
+   "variant_key": "takatsuki"
+  },
+  {
+   "no": "50500",
+   "name": "カピオス上山手",
+   "address": "大阪府吹田市千里山東4-8-20",
+   "variant_key": "suita"
+  },
+  {
+   "no": "50600",
+   "name": "アネックスアヅ",
+   "address": "大阪府吹田市佐井寺南が丘8-35",
+   "variant_key": "suita"
+  },
+  {
+   "no": "50700",
+   "name": "ソキウス山手町",
+   "address": "大阪府吹田市山手町4-24-9",
+   "variant_key": "suita"
+  },
+  {
+   "no": "50800",
+   "name": "グリーンコーポYAYOI",
+   "address": "大阪府吹田市上山手町27-18",
+   "variant_key": "suita"
+  },
+  {
+   "no": "50900",
+   "name": "ハイツ上の山",
+   "address": "大阪府吹田市上山手町17-26",
+   "variant_key": "suita"
+  },
+  {
+   "no": "51100",
+   "name": "パル下新庄",
+   "address": "大阪府大阪市東淀川区下新庄6-3-31",
+   "variant_key": "higashiyodogawaku"
+  },
+  {
+   "no": "51200",
+   "name": "ハイツイオン",
+   "address": "大阪府吹田市上山手町23-37",
+   "variant_key": "suita"
+  },
+  {
+   "no": "51500",
+   "name": "YsForteresse",
+   "address": "大阪府大阪市東淀川区下新庄5-8-9",
+   "variant_key": "higashiyodogawaku"
+  },
+  {
+   "no": "51700",
+   "name": "コート関大前",
+   "address": "大阪府吹田市山手町3-13-7,8,11,12",
+   "variant_key": "suita"
+  },
+  {
+   "no": "51800",
+   "name": "ペルル垂水",
+   "address": "大阪府吹田市垂水町1-32-1",
+   "variant_key": "suita"
+  },
+  {
+   "no": "51900",
+   "name": "エクセル千里",
+   "address": "大阪府吹田市佐井寺2-1-10,12,13",
+   "variant_key": "suita"
+  },
+  {
+   "no": "52000",
+   "name": "サウザンドマイルズアーク",
+   "address": "大阪府摂津市千里丘7-7-49",
+   "variant_key": "settsu"
+  },
+  {
+   "no": "52100",
+   "name": "エンリィ学生マンション",
+   "address": "大阪府吹田市千里山西2-1-4",
+   "variant_key": "suita"
+  },
+  {
+   "no": "52500",
+   "name": "グレイス丸萬",
+   "address": "大阪府吹田市豊津町4-22",
+   "variant_key": "suita"
+  },
+  {
+   "no": "52600",
+   "name": "ブルズアイ",
+   "address": "大阪府吹田市千里山東4-53-9",
+   "variant_key": "suita"
+  },
+  {
+   "no": "52700",
+   "name": "ドミトリオ仁王田",
+   "address": "大阪府吹田市垂水町2-35-2",
+   "variant_key": "suita"
+  },
+  {
+   "no": "52800",
+   "name": "カーサスペリオーレ1",
+   "address": "大阪府大阪市東淀川区西淡路5-19-13",
+   "variant_key": "higashiyodogawaku"
+  },
+  {
+   "no": "52900",
+   "name": "ユニコート",
+   "address": "大阪府大阪市東淀川区淡路5-16-30",
+   "variant_key": "higashiyodogawaku"
+  },
+  {
+   "no": "53000",
+   "name": "アレルヤ",
+   "address": "大阪府大阪市東淀川区下新庄3-1-17",
+   "variant_key": "higashiyodogawaku"
+  },
+  {
+   "no": "53100",
+   "name": "カーサスペリオーレ2",
+   "address": "大阪府大阪市東淀川区菅原7-6-17",
+   "variant_key": "higashiyodogawaku"
+  },
+  {
+   "no": "53200",
+   "name": "メゾン・ド・山手",
+   "address": "大阪府吹田市山手町1-16-6",
+   "variant_key": "suita"
+  },
+  {
+   "no": "53300",
+   "name": "ディアス山手3",
+   "address": "大阪府吹田市山手町３-19-6",
+   "variant_key": "suita"
+  },
+  {
+   "no": "53500",
+   "name": "プルミエールメゾン江坂",
+   "address": "大阪府吹田市垂水町3-26-12",
+   "variant_key": "suita"
+  },
+  {
+   "no": "53600",
+   "name": "ベルクレール緑地公園",
+   "address": "大阪府吹田市江坂町5-6-6",
+   "variant_key": "suita"
+  },
+  {
+   "no": "53700",
+   "name": "ヒルサイドハウス源",
+   "address": "大阪府吹田市上山手町3-1",
+   "variant_key": "suita"
+  },
+  {
+   "no": "53800",
+   "name": "エルセレーノ吹田",
+   "address": "大阪府吹田市寿町２丁目27-27",
+   "variant_key": "suita"
+  },
+  {
+   "no": "53900",
+   "name": "アルペジオ山手1",
+   "address": "大阪府吹田市山手町2-16-32",
+   "variant_key": "suita"
+  },
+  {
+   "no": "54000",
+   "name": "アルペジオ山手2",
+   "address": "大阪府吹田市山手町3-22-2",
+   "variant_key": "suita"
+  },
+  {
+   "no": "54100",
+   "name": "朝日ハイツ",
+   "address": "大阪府吹田市朝日が丘町29-12",
+   "variant_key": "suita"
+  },
+  {
+   "no": "54200",
+   "name": "カサ・デ・グラナダ",
+   "address": "大阪府吹田市垂水町2-35-6",
+   "variant_key": "suita"
+  },
+  {
+   "no": "60200",
+   "name": "コスモハイツ",
+   "address": "大阪府吹田市泉町3-13-17",
+   "variant_key": "suita"
+  },
+  {
+   "no": "60300",
+   "name": "カーサヒロ",
+   "address": "大阪府吹田市泉町5-1-26",
+   "variant_key": "suita"
+  },
+  {
+   "no": "60400",
+   "name": "サニーハイツ1",
+   "address": "大阪府吹田市上山手町13-16",
+   "variant_key": "suita"
+  },
+  {
+   "no": "60500",
+   "name": "サニーハイツ2",
+   "address": "大阪府吹田市千里山東3-1-7",
+   "variant_key": "suita"
+  },
+  {
+   "no": "60600",
+   "name": "クリスタルコート",
+   "address": "大阪府吹田市出口町27-14",
+   "variant_key": "suita"
+  },
+  {
+   "no": "60700",
+   "name": "みどり之園",
+   "address": "大阪府吹田市垂水町1-45-30",
+   "variant_key": "suita"
+  },
+  {
+   "no": "60800",
+   "name": "ダイキハイム",
+   "address": "大阪府吹田市千里山東2-21-33",
+   "variant_key": "suita"
+  },
+  {
+   "no": "62400",
+   "name": "山豊ハイツ",
+   "address": "大阪府吹田市山手町3-34-1",
+   "variant_key": "suita"
+  },
+  {
+   "no": "62500",
+   "name": "ウェルフェアー2",
+   "address": "大阪府吹田市上山手町19-23",
+   "variant_key": "suita"
+  },
+  {
+   "no": "63300",
+   "name": "レジデンス石橋",
+   "address": "大阪府池田市石橋1-19-5",
+   "variant_key": "ikedashi"
+  },
+  {
+   "no": "63400",
+   "name": "S・フルール",
+   "address": "大阪府大阪市淀川区宮原2-3-6",
+   "variant_key": "yodogawaku"
+  },
+  {
+   "no": "63500",
+   "name": "NCグリーンハイツ",
+   "address": "大阪府吹田市垂水町2-7-20",
+   "variant_key": "suita"
+  },
+  {
+   "no": "63600",
+   "name": "サンメゾン",
+   "address": "大阪府大阪市平野区平野西4-7-12",
+   "variant_key": "hiranoku"
+  },
+  {
+   "no": "64400",
+   "name": "ハイツ関大前",
+   "address": "大阪府吹田市千里山東1-9-6",
+   "variant_key": "suita"
+  },
+  {
+   "no": "64500",
+   "name": "ソレイユ関大前",
+   "address": "大阪府吹田市千里山東1-9-14",
+   "variant_key": "suita"
+  },
+  {
+   "no": "64600",
+   "name": "ハイツ丸栄",
+   "address": "大阪府吹田市千里山西6-63-12",
+   "variant_key": "suita"
+  },
+  {
+   "no": "65100",
+   "name": "ロイヤルクイーンズパーク関大前",
+   "address": "大阪府吹田市山手町3-36-17",
+   "variant_key": "suita"
+  },
+  {
+   "no": "70100",
+   "name": "彩都シオン",
+   "address": "大阪府箕面市彩都粟生南2-12-69",
+   "variant_key": "minoo"
+  },
+  {
+   "no": "70200",
+   "name": "グランヴァレー彩都",
+   "address": "大阪府茨木市彩都あさぎ1-2-18",
+   "variant_key": "ibaraki"
+  },
+  {
+   "no": "821000",
+   "name": "ドミール泉",
+   "address": "大阪府吹田市泉町5-24-28",
+   "variant_key": "suita"
+  },
+  {
+   "no": "860700",
+   "name": "フェアリーフラッツ",
+   "address": "大阪府吹田市千里山松が丘26-21",
+   "variant_key": "suita"
+  },
+  {
+   "no": "861000",
+   "name": "ドルチェ山手壱番館",
+   "address": "大阪府吹田市山手町4-33-3",
+   "variant_key": "suita"
+  },
+  {
+   "no": "861100",
+   "name": "ドルチェアネックス",
+   "address": "大阪府吹田市千里山東4-58-2",
+   "variant_key": "suita"
+  },
+  {
+   "no": "861200",
+   "name": "AHOUSE",
+   "address": "大阪府吹田市千里山西1-36-6",
+   "variant_key": "suita"
+  },
+  {
+   "no": "861600",
+   "name": "ホワイティ18",
+   "address": "大阪府摂津市香露園27-17",
+   "variant_key": "settsu"
+  },
+  {
+   "no": "90100",
+   "name": "天神橋ハイム",
+   "address": "大阪府大阪市北区本庄東2-2-27",
+   "variant_key": "kitaku"
+  },
+  {
+   "no": "90200",
+   "name": "コンセルト片山",
+   "address": "大阪府吹田市片山町3丁目37-21",
+   "variant_key": "suita"
+  },
+  {
+   "no": "90500",
+   "name": "横山第1マンション",
+   "address": "大阪府吹田市上山手町29-2",
+   "variant_key": "suita"
+  },
+  {
+   "no": "95200",
+   "name": "横山第2ハイツ",
+   "address": "大阪府吹田市上山手町1-1",
+   "variant_key": "suita"
+  }
+ ]
+}

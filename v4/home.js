@@ -1,6 +1,7 @@
 import { groupedSections, sectionTitle } from './navigation.js?v=20261011-key-equipment-1';
 import { troubleItemAvailable, troubleItems, splitGasGuide, splitElectricityGuide, splitInternetGuide, splitKeyGuide } from './trouble.js?v=20261015-customer-regions-1';
 import { guideHref } from '/assets/site-links.js';
+import { trashToday } from './trash-today.js?v=20261218-top-a-1';
 export function initHeader(){const b=document.querySelector('#homeMenuButton'),m=document.querySelector('#homeMenu');const close=()=>{m.hidden=true;b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','メニューを開く');};b.onclick=()=>{m.hidden=!m.hidden;b.setAttribute('aria-expanded',String(!m.hidden));b.setAttribute('aria-label',m.hidden?'メニューを開く':'メニューを閉じる');};m.onclick=e=>{if(e.target.closest('a'))close();};document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden){close();b.focus();}});}
 const menus=[['intro','はじめに','入居後まず確認','orange','home'],['equipment','お部屋・設備','使い方・お手入れ','blue','equipment'],['trash','ゴミの出し方','分別・収集日','green','trash'],['rules','暮らしのルール','生活のマナー','pink','rules'],['procedures','手続き・サポート','解約・費用・相談','purple','procedures'],['trouble','困ったとき','トラブル・相談','red','trouble']];
 const shapes={"home":"<path d=\"m3 10 9-7 9 7v11h-6v-7H9v7H3z\"/>","equipment":"<path d=\"M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0L21.5 5.5a6 6 0 0 1-7.9 7.9l-7.8 7.8a2.1 2.1 0 0 1-3-3l7.8-7.8a6 6 0 0 1 7.9-7.9Z\"/>","trash":"<path d=\"M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7\"/>","rules":"<path d=\"M12 5v16M3 3h5l4 2 4-2h5v16h-5l-4 2-4-2H3z\"/>","procedures":"<path d=\"M5 3h10l4 4v14H5zM14 3v5h5M9 12h6m-6 4h6\"/>","trouble":"<path d=\"M10.3 4a2 2 0 0 1 3.4 0l8 14a2 2 0 0 1-1.7 3H4a2 2 0 0 1-1.7-3zM12 9v5\"/><circle cx=\"12\" cy=\"17.5\" r=\".7\" fill=\"currentColor\" stroke=\"none\"/>"};
@@ -8,10 +9,34 @@ Object.assign(shapes,{
  equipment:'<path d="m2 10 8-7 8 7M4 9v12h6v-7"/><circle cx="17" cy="17" r="3"/><path d="M17 12v2m0 6v2m-5-5h2m6 0h2m-8.5-3.5 1.4 1.4m4.2 4.2 1.4 1.4m-7 0 1.4-1.4m4.2-4.2 1.4-1.4"/>',
  trouble:'<path d="M21 11a9 9 0 0 1-9 9H3l1-5A9 9 0 1 1 21 11Z"/><path d="M9 8a3 3 0 0 1 6 0c0 2-3 2-3 4"/><circle cx="12" cy="16" r=".7" fill="currentColor" stroke="none"/>'
 });
+const troubleShapes={
+ 'no-hot-water':'<path d="M13 2c2 6-4 7-2 11 2-1 3-3 3-5 4 4 6 7 3 11-3 4-10 3-12-1C2 12 9 7 13 2Z"/>',
+ 'water-leak':'<path d="M12 2C9 7 5 11 5 15a7 7 0 0 0 14 0c0-4-4-8-7-13Z"/>',
+ 'lost-key':'<circle cx="8" cy="8" r="5"/><path d="m12 12 9 9m-5-5 3-3"/>',
+ 'internet-trouble':'<path d="M2 8a16 16 0 0 1 20 0M5 12a11 11 0 0 1 14 0m-11 4a6 6 0 0 1 8 0"/><circle cx="12" cy="20" r="1"/>'
+};
 export function mountHome(main,guide,{element:el,link,icon}){
  const home=el('div','home-screen casa-home');
  const modal=(title,build)=>{const d=el('dialog','room-dialog v4-dialog');d.setAttribute('aria-label',title);const c=el('button','room-close','閉じる ×');c.type='button';c.onclick=()=>d.close();d.append(c,el('h2','',title));build(d);d.addEventListener('close',()=>d.remove(),{once:true});d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close();}});document.body.append(d);d.showModal();};
  const hero=el('section','v4-property');hero.append(el('h1','v4-guide-title','入居のしおり'),el('p','v4-property-name',guide.title),el('p','','入居後の暮らしをサポートします'));home.append(hero);
+ const today=trashToday(guide.trashCollection);
+ if(today){
+  const card=el('section','v4-today');card.setAttribute('aria-label','今日のゴミ');
+  const glyph=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${shapes.trash}</svg>`;
+  const day=(d,withMonth)=>`${withMonth?d.month+'月':''}${d.day}日（${d.weekday}）`;
+  if(today.state==='calendar'){
+   card.append(el('p','v4-today-date','年末年始の収集'));const main=el('p','v4-today-main');main.innerHTML=glyph;main.append(el('strong','','収集日が変わります'));card.append(main);
+   const row=el('div','v4-today-next');row.append(el('span','','公式カレンダーをご確認ください'));
+   if(today.calendarUrl){const cal=link('カレンダー ↗',today.calendarUrl,'v4-today-link');cal.target='_blank';cal.rel='noopener noreferrer';row.append(cal);}
+   card.append(row);
+  }else{
+   card.append(el('p','v4-today-date','今日 '+day(today.today,true)));
+   const main=el('p','v4-today-main');main.innerHTML=glyph;main.append(el('strong','',today.today.labels.length?today.today.labels.join('・')+'の日':'今日の収集はありません'));card.append(main);
+   const row=el('div','v4-today-next');row.append(el('span','',today.next?'次は '+day(today.next,today.next.month!==today.today.month)+' '+today.next.labels.join('・'):'次の収集日は収集日の表でご確認ください'));row.append(link('収集日を見る ›','#trash','v4-today-link'));card.append(row);
+   card.append(el('p','v4-today-note','祝日・年末年始は公式カレンダーでご確認ください。'));
+  }
+  home.append(card);
+ }
  if(guide.roomInfo){
   const info=guide.roomInfo;
   const values=[['ポスト開錠番号',info.mailbox],['宅配ボックス',info.delivery],['Wi-Fi（SSID）',info.ssid],['Wi-Fiパスワード',info.wifiPassword],['駐輪場',info.bicycle]];
@@ -53,19 +78,14 @@ export function mountHome(main,guide,{element:el,link,icon}){
   troubleHits.forEach(item=>results.append(link(item.title+' ›','#'+item.route)));
   hits.forEach(([key,s])=>results.append(link(sectionTitle(key,s)+' ›','#section/'+key)));
  });
- const quick=el('nav','quick-menu-grid');quick.setAttribute('aria-label','主要メニュー');for(const [route,title,description,color,symbol] of menus){const a=link('','#'+route,'v4-menu '+color);const glyph=el('span','v4-icon');glyph.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${shapes[symbol]}</svg>`;a.append(glyph,el('strong','',title),el('small','',description));quick.append(a);}home.append(quick);
- const popular=el('section','popular-info'),heading=el('div','home-section-heading'),h=el('h2'),flame=el('span','v4-flame');flame.innerHTML=icon('heater');h.append('よく見られる情報');const all=el('button','v4-all','すべての案内 ›');all.type='button';all.onclick=()=>modal('すべてのご案内',d=>{for(const group of groupedSections(guide.sections)){d.append(el('h3','',group.title));for(const key of group.keys){const a=link(sectionTitle(key,guide.sections[key])+' ›','#section/'+key,'room-guide-link');a.onclick=()=>d.close();d.append(a);}}if(!Object.keys(guide.sections).length)d.append(el('p','','この物件のご案内は準備中です。'));});heading.append(h,all);popular.append(heading);const grid=el('div','popular-grid');
- const equipmentCard=guide.sections.air_conditioner
-  ? ['エアコン','air-care','#section/air_conditioner']
-  : ['お部屋・設備','room-care','#equipment'];
- const thirdCard=guide.sections.delivery_box
-  ? ['宅配ボックス','lockers','#section/delivery_box']
-  : equipmentCard;
- for(const [title,photo,href] of [['お湯が出ない','shower','#no-hot-water'],['ゴミの出し方','bins','#trash'],thirdCard]){
-  const a=link('',href,'popular-card'),visual=el('span','v4-photo '+photo);
-  visual.setAttribute('aria-hidden','true');a.append(visual,el('strong','',title));grid.append(a);
+ const troubleQuick=[['no-hot-water','お湯が\n出ない'],['water-leak','水漏れ'],['lost-key','鍵を\nなくした'],['internet-trouble','ネット\n不通']].filter(([route])=>{const item=troubleItems.find(t=>t.route===route);return item&&troubleItemAvailable(item,guide);});
+ if(troubleQuick.length){
+  const box=el('section','v4-trouble-quick'),head=el('div','home-section-heading');head.append(el('h2','','困ったとき'),link('すべて見る ›','#trouble','v4-all'));box.append(head);
+  const grid=el('div','v4-trouble-grid');for(const [route,title] of troubleQuick){const item=troubleItems.find(t=>t.route===route);const a=link('','#'+route,'v4-trouble-item');const g=el('span','v4-trouble-icon');g.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${troubleShapes[route]}</svg>`;a.append(g,el('strong','',title));grid.append(a);}
+  box.append(grid);home.append(box);
  }
- popular.append(grid);home.append(popular);
+ const menuBox=el('section','v4-all-guides'),heading=el('div','home-section-heading');heading.append(el('h2','','すべての案内'));const all=el('button','v4-all','一覧 ›');all.type='button';all.onclick=()=>modal('すべてのご案内',d=>{for(const group of groupedSections(guide.sections)){d.append(el('h3','',group.title));for(const key of group.keys){const a=link(sectionTitle(key,guide.sections[key])+' ›','#section/'+key,'room-guide-link');a.onclick=()=>d.close();d.append(a);}}if(!Object.keys(guide.sections).length)d.append(el('p','','この物件のご案内は準備中です。'));});heading.append(all);menuBox.append(heading);
+ const quick=el('nav','quick-menu-grid');quick.setAttribute('aria-label','主要メニュー');for(const [route,title,description,color,symbol] of menus){const a=link('','#'+route,'v4-menu '+color);const glyph=el('span','v4-icon');glyph.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${shapes[symbol]}</svg>`;a.append(glyph,el('strong','',title),el('small','',description));quick.append(a);}menuBox.append(quick);home.append(menuBox);
  if(guide.policy?.kurasapoEnabled !== false){const cta=link('',guideHref('/kurasapo/'),'kurasapo-cta'),phone=el('span','v4-phone'),text=el('span','v4-cta-copy');phone.innerHTML=icon('kurasapo');text.append(el('strong','','くらさぽコネクト'),el('small','','管理会社への連絡・アプリの使い方'));cta.append(phone,text,el('span','v4-chevron','›'));home.append(cta);}main.append(home);
 
 }

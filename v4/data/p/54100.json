@@ -12,7 +12,7 @@
   "canonicalName": "朝日ハイツ",
   "car_parking": "FALSE",
   "common_area": "no_ev_AL_box_bike",
-  "cooking_source": "",
+  "cooking_source": "ih",
   "delivery_box": "FALSE",
   "doc_id": "54100",
   "drainage": "v4_drainage_standard",

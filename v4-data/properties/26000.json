@@ -8,7 +8,7 @@
  "canonicalName": "グラン藤",
  "car_parking": "base",
  "common_area": "no_ev_box",
- "cooking_source": "",
+ "cooking_source": "ih",
  "delivery_box": "FALSE",
  "doc_id": "26000",
  "drainage": "v4_drainage_standard",

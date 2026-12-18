@@ -70,3 +70,8 @@ test('an export without properties reads as empty and blocks --against-firestore
 test('sortKeys orders nested map keys and keeps arrays', () => {
   assert.equal(JSON.stringify(sortKeys({ b: { y: 1, x: [{ d: 1, c: 2 }] }, a: 0 })), '{"a":0,"b":{"x":[{"c":2,"d":1}],"y":1}}');
 });
+
+test('build refuses an all-electric property without IH', async () => {
+  const dir = await fixture();
+  await assert.rejects(build(dir, { outDir: path.join(dir, 'out'), properties: [{ no: '1', property: { shiori_enabled: true, hot_water_source: 'electric', cooking_source: '' } }] }), /must be ih/);
+});

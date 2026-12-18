@@ -138,6 +138,8 @@ export async function build(dir, { outDir = path.join(root, 'v4', 'data'), prope
   const list = [];
   for (const { no, property } of properties) {
     assertPublic({ property }, no); // edited files must not carry unmanaged fields
+    // All-electric (electric hot water) properties have IH cookers only.
+    if (property.hot_water_source === 'electric' && property.cooking_source !== 'ih') throw new Error(`${no}: hot_water_source is electric, so cooking_source must be ih`);
     const payload = propertyPayload(no, property, raw, sourceFetchedAt);
     assertPublic(payload, no);
     await writeJson(path.join(outDir, 'p', no + '.json'), payload);

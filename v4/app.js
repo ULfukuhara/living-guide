@@ -250,6 +250,7 @@ function render() {
   document.body.classList.toggle('is-detail', route === 'kurasapo' || route === 'trouble' || troubleRoutes.has(route) || Object.hasOwn(guideGroups, route) || (sectionKey && Object.values(guideGroups).some(keys => keys.includes(sectionKey))));
   main.replaceChildren();
   if (guide.partial) main.append(element('p', 'notice', '一部の案内を取得できませんでした。再読み込みするか、現在の入居のしおりをご確認ください。'));
+  if (guide.roomUnavailable) main.append(element('p', 'notice', '現在お部屋の情報を表示できません。時間をおいて再度お開きください。'));
   if (guide.unpublished) {
     main.append(element('h1', '', '入居者サポート'), element('p', 'status', 'この物件の入居のしおりは準備中です。'));
     document.querySelector('#bottomNav').hidden = true;
@@ -370,7 +371,7 @@ if (BRAND.logoSrc) {
   logo.addEventListener('load', () => { logo.hidden = false; document.querySelector('#brandText').hidden = true; });
 }
 try {
-  const { loadGuide } = await import('./data.js?v=20261012-third-property-2');
+  const { loadGuide } = await import('./data.js?v=20261218-standalone-1');
   guide = await loadGuide(location.search);
   render();
   window.addEventListener('hashchange', event => { rememberSectionOrigin(event.oldURL); render(); main.focus({ preventScroll: true }); window.scrollTo(0, 0); });

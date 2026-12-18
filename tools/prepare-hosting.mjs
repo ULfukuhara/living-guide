@@ -1,4 +1,4 @@
-import { copyFile, lstat, mkdir, realpath, rm } from "node:fs/promises";
+import { copyFile, lstat, mkdir, readdir, realpath, rm } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -40,6 +40,7 @@ const publicFiles = [
   "v4/data.js",
   "v4/delivery-box-illustration-v1.png",
   "v4/gas-emergency.js",
+  "v4/guide-build.js",
   "v4/hero-room.webp",
   "v4/home-room-warm.png",
   "v4/home-scenes-simple-v2.jpg",
@@ -70,6 +71,20 @@ const publicFiles = [
 
 const root = await realpath(fileURLToPath(new URL("..", import.meta.url)));
 const output = join(root, "hosting-public");
+
+// Generated V4 data (tools/v4-export.mjs build): only the known file names.
+const dataEntries = await readdir(join(root, "v4/data"), { withFileTypes: true });
+for (const entry of dataEntries) {
+  if (entry.isFile() && ["shared.json", "list.json"].includes(entry.name)) continue;
+  if (entry.isDirectory() && entry.name === "p") continue;
+  throw new Error(`Unexpected file in v4/data: ${entry.name}`);
+}
+if (dataEntries.filter(entry => entry.isFile()).length !== 2) throw new Error("v4/data is incomplete; run tools/v4-export.mjs build");
+publicFiles.push("v4/data/shared.json", "v4/data/list.json");
+for (const name of await readdir(join(root, "v4/data/p"))) {
+  if (!/^[0-9]+\.json$/.test(name)) throw new Error(`Unexpected file in v4/data/p: ${name}`);
+  publicFiles.push(`v4/data/p/${name}`);
+}
 
 // Check every source before rebuilding, including parent directories.
 for (const file of publicFiles) {

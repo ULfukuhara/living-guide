@@ -39,7 +39,7 @@ export function mountHome(main,guide,{element:el,link,icon}){
  }
  if(guide.roomInfo){
   const info=guide.roomInfo;
-  const values=[['ポスト開錠番号',info.mailbox],['宅配ボックス',info.delivery],['Wi-Fi（SSID）',info.ssid],['Wi-Fiパスワード',info.wifiPassword],['駐輪場',info.bicycle]];
+  const values=[['集合ポストの開錠番号について','ご入居時にお渡しした書類をご確認ください。ご不明な場合は、管理会社までお問い合わせください。'],['宅配ボックス',info.delivery],['Wi-Fi（SSID）',info.ssid],['Wi-Fiパスワード',info.wifiPassword],['駐輪場',info.bicycle]];
   const showDetails=(title,entries)=>modal(title,d=>{if(guide.room)d.append(el('h3','',guide.room+'号室'));let shown=false;for(const [label,value] of entries)if(value){shown=true;d.append(el('p','room-detail-label',label),el('p','room-detail-value',value));}if(!shown)d.append(el('p','','お部屋の詳細情報は登録されていません。'));});
   const room=el('section','v4-room');room.setAttribute('aria-label','お部屋の専用情報');room.append(el('h2','','お部屋の専用情報'));
   const row=el('div','v4-room-heading'),no=el('p','v4-room-number');no.append(el('strong','',guide.room||'お部屋'),el('span','',guide.room?'号室':''));

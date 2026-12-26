@@ -1,5 +1,6 @@
 import { db } from '/assets/firebase-init.js';
 import { doc, getDoc, collection, getDocs } from 'https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js';
+import { readRoomRecord, ROOM_PROPERTY_FIELDS } from '/assets/room-record.js';
 import { flattenGuides, selectSections, roomIdentity, normalizeBool, SECTION_KEYS } from './content.js';
 
 export async function loadGuide(search) {
@@ -10,8 +11,7 @@ export async function loadGuide(search) {
   if (!token && !propertyNo) throw new Error('物件・お部屋専用のQRコードまたは案内URLからアクセスしてください。');
   if (token) {
     if (token.includes('/')) throw new Error('このURLは無効です。案内URLをご確認ください。');
-    const snap = await getDoc(doc(db, 'postdials', token));
-    ({ propertyNo, room } = roomIdentity(snap.exists() ? snap.data() : null));
+    ({ propertyNo, room } = roomIdentity(await readRoomRecord(db, token, [...ROOM_PROPERTY_FIELDS, 'room', 'roomNo'])));
   }
   if (!propertyNo || propertyNo.includes('/')) throw new Error('物件番号を確認できません。案内URLをご確認ください。');
   const propertySnap = await getDoc(doc(db, 'properties_shiori', propertyNo));

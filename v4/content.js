@@ -155,7 +155,6 @@ export function roomDetails(data, now = Date.now()) {
     return '';
   };
   return { ...identity,
-    mailbox: pick(['postdial', 'mailboxCode']),
     delivery: pick(['deliveryBox', 'deliveryBoxCode']),
     bicycle: pick(['bicycleParking', 'bicycleSpace']),
     wifiPassword: pick(['Wi-Fi_PASS', 'Wi-Fi PASS', 'WiFi_PASS', 'wifi_pass', 'wifiPass', 'password', 'PASS', 'Password', 'パスワード']),

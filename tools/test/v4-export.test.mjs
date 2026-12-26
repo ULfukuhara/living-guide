@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-import { build, compare, mergeVariants, readExport, sortKeys } from '../v4-export.mjs';
+import { applyReplacements, build, compare, mergeVariants, readExport, sortKeys } from '../v4-export.mjs';
 
 async function fixture() {
   const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'v4-export-'));
@@ -74,4 +74,16 @@ test('sortKeys orders nested map keys and keeps arrays', () => {
 test('build refuses an all-electric property without IH', async () => {
   const dir = await fixture();
   await assert.rejects(build(dir, { outDir: path.join(dir, 'out'), properties: [{ no: '1', property: { shiori_enabled: true, hot_water_source: 'electric', cooking_source: '' } }] }), /must be ih/);
+});
+
+test('applyReplacements changes only exact matches in the section, without mutating the source', () => {
+  const rec = (section_key, content) => ({ id: section_key, data: { section_key, content } });
+  const source = [rec('mailbox', '旧'), rec('mailbox', '旧い'), rec('key', '旧')];
+  assert.deepEqual(applyReplacements(source, [{ section_key: 'mailbox', from: '旧', to: '新' }]).map(r => r.data.content), ['新', '旧い', '旧']);
+  assert.equal(source[0].data.content, '旧');
+});
+
+test('published V4 files do not send residents to the room URL for the mailbox code', async () => {
+  const dir = new URL('../../v4/data/p/', import.meta.url);
+  for (const name of await fs.readdir(dir)) assert.doesNotMatch(await fs.readFile(new URL(name, dir), 'utf8'), /お部屋専用の入居のしおりURL/, name);
 });

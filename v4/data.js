@@ -13,12 +13,11 @@ async function fetchPublishedJson(path) {
 }
 
 async function readRoomRecord(token) {
-  const [{ db }, { doc, getDoc }] = await Promise.all([
+  const [{ db }, room] = await Promise.all([
     import('/assets/firebase-init.js'),
-    import('https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js')
+    import('/assets/room-record.js')
   ]);
-  const snap = await getDoc(doc(db, 'postdials', token));
-  return snap.exists() ? snap.data() : null;
+  return room.readRoomRecord(db, token, room.ROOM_CARD_FIELDS);
 }
 
 const validNumber = value => /^[0-9]+$/.test(value);

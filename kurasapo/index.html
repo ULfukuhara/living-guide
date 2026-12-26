@@ -133,7 +133,7 @@
   <script type="module">
     import { renderFooter } from "/assets/site-footer.js";
     import { db } from "/assets/firebase-init.js";
-    import { doc, getDoc } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
+    import { readRoomRecord, ROOM_PROPERTY_FIELDS } from "/assets/room-record.js";
     import { resolvePhotoPropertyNo } from "/v4/photo-context.js?v=20261010-next-seven-1";
     import { KURASAPO_LINKS, MANAGEMENT_CONTACT_EMAIL, guideHref } from "/assets/site-links.js";
 
@@ -177,7 +177,10 @@
       link.append(icon);
       document.getElementById("appLinks").append(link);
     }
-    resolvePhotoPropertyNo(location.search, token => getDoc(doc(db, 'postdials', token)))
+    resolvePhotoPropertyNo(location.search, async token => {
+      const data = await readRoomRecord(db, token, ROOM_PROPERTY_FIELDS);
+      return { exists: () => data !== null, data: () => data };
+    })
       .then(propertyNo => { document.getElementById('photoReportImage').hidden = propertyNo !== '11300'; })
       .catch(() => { document.getElementById('photoReportImage').hidden = true; });
     window.lucide?.createIcons();

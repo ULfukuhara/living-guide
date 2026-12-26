@@ -99,7 +99,7 @@
             <p class="text-[11px] font-medium text-emerald-600">このお部屋専用のご案内</p>
             <p id="roomSecretTitle" class="mt-1 text-sm sm:text-base font-semibold text-slate-800"></p>
             <p class="mt-1 text-[11px] text-slate-400">
-              集合ポストの開錠番号など、このお部屋に固有の情報です。
+              このお部屋に固有の情報です。
             </p>
           </div>
           <button
@@ -112,11 +112,10 @@
         </div>
 
         <div id="roomSecretBody" class="mt-3 hidden space-y-3">
-          <div id="roomMailboxSection" class="hidden border-t border-slate-100 pt-3 space-y-1">
-            <p class="text-[11px] font-semibold text-slate-600">集合ポスト</p>
-            <div class="flex items-center justify-between gap-2">
-              <p id="roomMailboxValue" class="text-sm font-mono text-slate-900"></p>
-            </div>
+          <div class="border-t border-slate-100 pt-3 space-y-1">
+            <p class="text-[11px] font-semibold text-slate-600">集合ポストの開錠番号について</p>
+            <p class="text-sm text-slate-900">集合ポストの開錠番号は、ご入居時にお渡しした書類をご確認ください。</p>
+            <p class="text-sm text-slate-900">ご不明な場合は、管理会社までお問い合わせください。</p>
           </div>
 
           <div id="roomDeliverySection" class="hidden border-t border-slate-100 pt-3 space-y-1">
@@ -231,6 +230,7 @@
     import { db } from "/assets/firebase-init.js";
     import { renderFooter } from "/assets/site-footer.js";
     import { guideHref } from "/assets/site-links.js";
+    import { readRoomRecord, ROOM_CARD_FIELDS, WIFI_SSID_FIELDS, WIFI_PASS_FIELDS } from "/assets/room-record.js";
     import {
       doc, getDoc, collection, getDocs
     } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
@@ -471,16 +471,14 @@
 
     async function loadRoomSecretByToken(token) {
       if (!token) return null;
-      const ref = doc(db, "postdials", token);
-      const snap = await getDoc(ref);
-      if (!snap.exists()) return null;
-      const data = snap.data();
+      const data = await readRoomRecord(db, token, ROOM_CARD_FIELDS);
+      if (!data) return null;
 
       if (data.tokenIsActive === false) return null;
       const expiresAt = data.tokenExpiresAt?.toDate ? data.tokenExpiresAt.toDate() : null;
       if (expiresAt && expiresAt.getTime() < Date.now()) return null;
 
-      return { id: snap.id, ...data };
+      return data;
     }
 
     // 値の右側にボタン(コピー/表示切替)をまとめて配置するコンテナ
@@ -565,22 +563,11 @@
       if (roomNo) titleParts.push(roomNo + "号室");
       document.getElementById("roomSecretTitle").textContent = titleParts.join(" ") || "このお部屋";
 
-      let hasAny = false;
-
-      const mailbox = roomData.postdial || roomData.mailboxCode;
-      if (mailbox && String(mailbox).trim() !== "") {
-        document.getElementById("roomMailboxSection").classList.remove("hidden");
-        const el = document.getElementById("roomMailboxValue");
-        el.textContent = String(mailbox);
-        hasAny = true;
-      }
-
       const delivery = roomData.deliveryBox || roomData.deliveryBoxCode;
       if (delivery && String(delivery).trim() !== "") {
         document.getElementById("roomDeliverySection").classList.remove("hidden");
         const el = document.getElementById("roomDeliveryValue");
         el.textContent = String(delivery);
-        hasAny = true;
       }
 
       const bicycle = roomData.bicycleParking || roomData.bicycleSpace;
@@ -588,11 +575,10 @@
         document.getElementById("roomBicycleSection").classList.remove("hidden");
         const el = document.getElementById("roomBicycleValue");
         el.textContent = String(bicycle);
-        hasAny = true;
       }
 
-      const wifiSsid = pickFirst(roomData, ["Wi-Fi_SSID","Wi-Fi SSID","WiFi_SSID","wifi_ssid","wifiSsid","ssid","SSID"]);
-      const wifiPass = pickFirst(roomData, ["Wi-Fi_PASS","Wi-Fi PASS","WiFi_PASS","wifi_pass","wifiPass","password","PASS","Password","パスワード"]);
+      const wifiSsid = pickFirst(roomData, WIFI_SSID_FIELDS);
+      const wifiPass = pickFirst(roomData, WIFI_PASS_FIELDS);
 
       if (wifiSsid || wifiPass) {
         document.getElementById("roomWifiSection").classList.remove("hidden");
@@ -606,25 +592,23 @@
           addRevealToggle(el, "パスワード: ", String(wifiPass));
           addCopyButton(el, String(wifiPass));
         }
-        hasAny = true;
       }
 
-      if (hasAny) {
-        section.classList.remove("hidden");
-        const btn = document.getElementById("roomSecretToggleBtn");
-        const body = document.getElementById("roomSecretBody");
-        if (btn && body) {
-          btn.addEventListener("click", () => {
-            const hidden = body.classList.contains("hidden");
-            if (hidden) {
-              body.classList.remove("hidden");
-              btn.textContent = "この部屋の情報を隠す";
-            } else {
-              body.classList.add("hidden");
-              btn.textContent = "この部屋の情報を表示";
-            }
-          });
-        }
+      // 集合ポストの案内文があるため、部屋専用URLでは常にカードを表示する。
+      section.classList.remove("hidden");
+      const btn = document.getElementById("roomSecretToggleBtn");
+      const body = document.getElementById("roomSecretBody");
+      if (btn && body) {
+        btn.addEventListener("click", () => {
+          const hidden = body.classList.contains("hidden");
+          if (hidden) {
+            body.classList.remove("hidden");
+            btn.textContent = "この部屋の情報を隠す";
+          } else {
+            body.classList.add("hidden");
+            btn.textContent = "この部屋の情報を表示";
+          }
+        });
       }
     }
 

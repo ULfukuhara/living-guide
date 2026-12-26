@@ -303,7 +303,6 @@ function render() {
           sectionBody.append(details);
         }
       }
-      if (sectionKey === 'mailbox' && guide.roomInfo?.mailbox) main.append(link('郵便受けの開錠情報はホームの「個別情報を見る」で確認 →', '#home', 'trouble-guide-link'));
       if (sectionKey === 'delivery_box' && guide.sections.delivery_box?.variant === 'casa_11300') main.append(element('p', 'trouble-equipment-note', '暗証番号が分からない場合は配達業者へ、設備の不具合や管理会社による開錠の相談は管理会社へご連絡ください。'));
       if (sectionKey === 'trash') mountTrashCollection(main, guide.trashCollection, { element, link });
       if (sectionKey !== 'cancellation') main.append(sectionBody);

@@ -15,6 +15,7 @@ const publicFiles = [
   "assets/common.css",
   "assets/firebase-init.js",
   "assets/guide-ui.css",
+  "assets/room-record.js",
   "assets/site-footer.js",
   "assets/site-links.js",
   "kurasapo/index.html",

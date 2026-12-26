@@ -25,9 +25,19 @@ const byId = (a, b) => a.id.localeCompare(b.id);
 const variantOf = record => String(record.data.variant_key || 'base').trim();
 export const sortKeys = value => Array.isArray(value) ? value.map(sortKeys) : value && typeof value === 'object' ? Object.fromEntries(Object.keys(value).sort().map(k => [k, sortKeys(value[k])])) : value;
 
+// V4-only wording. Replaces blocks whose text exactly matches; Firestore and the export stay unchanged.
+const contentReplacements = await readJson(path.join(root, 'v4-data', 'content-replacements.json'));
+export function applyReplacements(blocks, replacements = contentReplacements) {
+  return blocks.map(record => {
+    const hit = replacements.find(r => r.section_key === record.data.section_key && r.from === record.data.content);
+    return hit ? { ...record, data: { ...record.data, content: hit.to } } : record;
+  });
+}
+
 export async function readExport(dir) {
   const raw = {};
   for (const name of COLLECTIONS) raw[name] = await readJson(path.join(dir, name + '.json')).catch(name === 'properties_shiori' ? missingAsEmpty : error => { throw error; });
+  raw.content_blocks = applyReplacements(raw.content_blocks);
   return { raw, meta: await readJson(path.join(dir, '_meta.json')) };
 }
 

@@ -21,7 +21,8 @@ test('property URL reads no room data', async () => {
 test('token with property number shows room details', async () => {
   const guide = await loadGuide('?token=abc&propertyNo=99900', { fetchJson, readRoom: async () => room });
   assert.equal(guide.room, '101');
-  assert.equal(guide.roomInfo.mailbox, '1234');
+  assert.equal(guide.roomInfo.propertyNo, '99900');
+  assert.doesNotMatch(JSON.stringify(guide), /1234/); // the mailbox code never reaches the guide
   assert.equal(guide.roomUnavailable, undefined);
 });
 

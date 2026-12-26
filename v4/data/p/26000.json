@@ -3480,7 +3480,7 @@
   {
    "id": "mailbox_v4_suita_26000_001",
    "data": {
-    "content": "開錠番号の確認方法",
+    "content": "集合ポストの開錠番号について",
     "action_label": "",
     "section_key": "mailbox",
     "action_url": "",
@@ -3500,7 +3500,7 @@
     "section_key": "mailbox",
     "block_id": "mailbox_v4_suita_26000_002",
     "action_url": "",
-    "content": "暗証番号式の郵便受けの場合、開錠番号は、鍵のお渡し時にお渡ししているお部屋専用の入居のしおりURLから確認できます。\n分からない場合は、くらさぽコネクトからお問い合わせください。",
+    "content": "集合ポストの開錠番号は、ご入居時にお渡しした書類をご確認ください。\nご不明な場合は、管理会社までお問い合わせください。",
     "enabled": true,
     "block_order": 20,
     "image_url": "",
